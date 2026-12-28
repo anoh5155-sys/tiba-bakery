@@ -48,7 +48,6 @@
 
     .custom-radius { border-radius: var(--radius); }
 
-    /* 27 Years Hanging Ribbon */
     .ribbon-27 {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
@@ -108,7 +107,6 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-secondary/20 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
-        <!-- Brand Logo -->
         <a href="#home" class="flex items-center gap-3 shrink-0">
           <img id="navLogoImg" src="" alt="طيبة TIBA" class="hidden h-12 w-auto object-contain rounded-lg" />
           <div id="navLogoText" class="flex flex-col leading-none">
@@ -118,14 +116,12 @@
             </div>
             <span class="text-[10px] sm:text-[11px] font-bold text-primary mt-0.5">مخبوزات • من الفينو للجاتوه</span>
           </div>
-          <!-- Rigosa Secondary Brand Badge -->
           <span class="hidden sm:inline-flex items-center gap-1 bg-secondary-soft border border-secondary/30 text-secondary-dark px-2.5 py-1 rounded-xl text-[10px] font-extrabold">
             <i class="fa-solid fa-wheat-awn"></i>
             ريجوزا Rigosa
           </span>
         </a>
 
-        <!-- Desktop Links -->
         <nav class="hidden lg:flex items-center gap-1 text-sm font-bold" id="desktopNavLinks">
           <a href="#home" class="px-3 py-2 rounded-xl bg-primary-soft text-primary">الرئيسية</a>
           <a href="#menu" class="px-3 py-2 rounded-xl hover:bg-primary-soft hover:text-primary transition">المنيو</a>
@@ -133,7 +129,6 @@
           <span id="customNavButtons" class="flex items-center gap-1"></span>
         </nav>
 
-        <!-- Search & Cart -->
         <div class="flex items-center gap-2">
           <div class="hidden md:flex items-center relative">
             <input id="searchInput" type="text" placeholder="ابحث في المنيو..." class="w-48 lg:w-56 bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-full py-2 pr-9 pl-4 text-xs sm:text-sm outline-none transition" />
@@ -148,7 +143,6 @@
         </div>
       </div>
 
-      <!-- Mobile Search -->
       <div class="pb-3 md:hidden relative">
         <input id="mobileSearchInput" type="text" placeholder="ابحث عن تورتة، جاتوه، بيتزا، فينو..." class="w-full bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-full py-2 pr-9 pl-4 text-sm outline-none" />
         <i class="fa-solid fa-magnifying-glass text-secondary absolute right-3.5 top-2.5 text-sm"></i>
@@ -158,23 +152,19 @@
 
   <!-- ==================== 3. HERO SECTION (صورة كاملة بعرض الهيدر) ==================== -->
   <section id="home" class="relative overflow-hidden border-b border-secondary/15 bg-black">
-    <!-- Hanging 27 Years Ribbon -->
     <div class="hidden md:flex flex-col items-center justify-start ribbon-27 w-20 h-28 text-white pt-4 absolute top-0 right-10 lg:right-20 z-30 select-none">
       <span class="text-3xl font-black leading-none">27</span>
       <span class="text-[10px] font-bold mt-0.5 text-center leading-tight">سنة من<br>التميز</span>
     </div>
 
-    <!-- صورة الهيدر بعرض الشاشة بالكامل -->
     <img id="heroImg"
          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80"
          alt="مخبوزات طيبة"
          class="absolute inset-0 w-full h-full object-cover object-center"
          onerror="this.src='https://placehold.co/1600x700/FAF6F2/6B3FA0?text=TIBA+Bakery'" />
 
-    <!-- طبقة تظليل خفيفة عشان الكلام يبان بوضوح فوق الصورة -->
     <div class="absolute inset-0 bg-gradient-to-l from-black/75 via-black/45 to-black/35"></div>
 
-    <!-- المحتوى فوق الصورة -->
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center lg:text-right text-white">
       <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-4">
         <i class="fa-solid fa-award text-amber-300"></i>
@@ -224,19 +214,12 @@
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
       <div class="mb-7 overflow-x-auto no-scrollbar pb-2">
-        <div id="categoryPills" class="flex items-center gap-2 min-w-max">
-          <!-- Injected by JS -->
-        </div>
+        <div id="categoryPills" class="flex items-center gap-2 min-w-max"></div>
       </div>
 
-      <!-- Products Grid -->
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-        <!-- Injected by JS -->
-      </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
 
-      <!-- Empty State -->
       <div id="emptyState" class="hidden text-center py-14 bg-white custom-radius border border-dashed border-secondary/40">
         <i class="fa-solid fa-magnifying-glass text-3xl text-primary mb-2"></i>
         <h3 class="text-lg font-extrabold">لم نجد أصناف مطابقة لبحثك</h3>
@@ -255,14 +238,11 @@
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black">فروع مخبوزات طيبة</h2>
       </div>
-
-      <div id="branchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Injected by JS -->
-      </div>
+      <div id="branchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
-  <!-- ==================== 6. CLEAN FOOTER (NO DEVELOPER CREDIT) ==================== -->
+  <!-- ==================== 6. FOOTER ==================== -->
   <footer class="bg-[#241634] text-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-center md:text-right">
@@ -305,9 +285,7 @@
       </button>
     </div>
 
-    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[var(--bg-cream)]">
-      <!-- Injected by JS -->
-    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[var(--bg-cream)]"></div>
 
     <div class="p-4 bg-white border-t border-secondary/20 space-y-2.5 shadow-[0_-8px_20px_rgba(0,0,0,0.05)]">
       <div class="flex items-center justify-between text-base font-black pb-2 border-b border-dashed border-secondary/30">
@@ -330,10 +308,9 @@
     </div>
   </aside>
 
-  <!-- ==================== 8. COMPREHENSIVE ADMIN CMS MODAL ==================== -->
+  <!-- ==================== 8. ADMIN CMS MODAL ==================== -->
   <div id="adminBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-      <!-- Admin Header -->
       <div class="bg-primary text-white px-5 py-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
@@ -349,7 +326,6 @@
         </button>
       </div>
 
-      <!-- Admin Tabs -->
       <div class="bg-[var(--bg-cream)] border-b border-secondary/20 px-4 pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button onclick="switchAdminTab('theme')" data-tab="theme" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-primary border border-b-0 border-secondary/20 whitespace-nowrap">
           <i class="fa-solid fa-palette ml-1"></i> الثيم والألوان
@@ -368,10 +344,8 @@
         </button>
       </div>
 
-      <!-- Admin Content Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-6">
-
-        <!-- TAB 1: THEME & COLORS -->
+        <!-- TAB 1: THEME -->
         <div id="tab-theme" class="admin-panel space-y-5">
           <div>
             <h3 class="font-black text-base mb-2">ثيمات جاهزة بضغطة واحدة</h3>
@@ -452,11 +426,10 @@
 
         <!-- TAB 2: CATEGORIES & ITEMS -->
         <div id="tab-menu" class="admin-panel hidden space-y-6">
-          <!-- Add Category -->
           <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
             <h3 class="font-black text-sm mb-3">إضافة قسم جديد</h3>
             <div class="flex flex-wrap gap-2">
-              <input id="newCatName" type="text" placeholder="اسم القسم الجديد (مثلاً: عروض رمضان)" class="flex-1 min-w-[200px] bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
+              <input id="newCatName" type="text" placeholder="اسم القسم الجديد" class="flex-1 min-w-[200px] bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
               <button onclick="addCategory()" class="bg-secondary hover:bg-secondary-dark text-white px-5 py-2 rounded-xl text-sm font-extrabold">
                 <i class="fa-solid fa-plus ml-1"></i> إضافة قسم
               </button>
@@ -464,7 +437,6 @@
             <div id="adminCatList" class="flex flex-wrap gap-2 mt-3"></div>
           </div>
 
-          <!-- Add / Edit Item -->
           <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
             <h3 class="font-black text-sm mb-3">إضافة صنف جديد</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -480,7 +452,6 @@
             </button>
           </div>
 
-          <!-- Items Table -->
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 class="font-black text-sm">الأصناف الحالية (<span id="adminItemsCount">0</span>)</h3>
@@ -495,7 +466,7 @@
           <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
             <h3 class="font-black text-sm mb-3">إضافة زر مخصص جديد</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input id="btnLabel" type="text" placeholder="نص الزر (مثلاً: عروض اليوم)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
+              <input id="btnLabel" type="text" placeholder="نص الزر" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
               <input id="btnUrl" type="text" placeholder="الرابط (https://... أو #menu)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
               <select id="btnLocation" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm font-bold">
                 <option value="hero">في الهيرو (Hero)</option>
@@ -527,7 +498,7 @@
           <div id="adminBranchesList" class="space-y-2"></div>
         </div>
 
-        <!-- TAB 5: BACKUP & FIREBASE CLOUD SYNC -->
+        <!-- TAB 5: BACKUP & FIREBASE -->
         <div id="tab-sync" class="admin-panel hidden space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button onclick="exportBackup()" class="bg-secondary hover:bg-secondary-dark text-white p-4 rounded-2xl font-extrabold text-sm flex flex-col items-center gap-2 shadow">
@@ -553,9 +524,6 @@
               </h3>
               <span id="fbStatus" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-700">غير متصل</span>
             </div>
-            <p class="text-xs text-[var(--text-dark)]/75 leading-relaxed">
-              يمكنك ربط لوحة التحكم بمشروع Firebase Realtime Database (مثل <strong>albasil-6e122</strong> أو مشروع خاص بطيبة) بحيث أي تعديل تعمله يُحفظ سحابياً ويظهر لكل الزباين فوراً.
-            </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input id="fbApiKey" type="text" placeholder="API Key" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
               <input id="fbProjectId" type="text" placeholder="Project ID (e.g. albasil-6e122)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
@@ -572,22 +540,19 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 
-  <!-- Toast Message -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#241634] text-white px-5 py-3 rounded-2xl shadow-2xl border border-secondary/40 items-center gap-2 text-sm font-bold toast-in">
     <i class="fa-solid fa-circle-check text-green-400"></i>
     <span id="toastMsg">تم الحفظ</span>
   </div>
 
-  <!-- ==================== 9. APPLICATION DATA & LOGIC ==================== -->
   <script>
     const STORAGE_KEY = 'tiba_bakery_cms_v3';
 
-    // Default Official Data (EXACTLY 6 Branches - NO Abu Rawash, ALL 15 Menu Categories)
     const DEFAULT_DATA = {
       settings: {
         primary: '#6B3FA0',
@@ -602,48 +567,12 @@
       firebase: { apiKey: '', projectId: '', dbUrl: '' },
       customButtons: [],
       branches: [
-        {
-          id: 'b1',
-          name: 'العجوزة (الفرع الرئيسي)',
-          address: '66 أبو المحاسن الشاذلي خلف مسرح البالون',
-          phones: '33037143 - 01112249139 - 01019842636',
-          whatsapp: '201019842636'
-        },
-        {
-          id: 'b2',
-          name: 'المعادي',
-          address: '55 شارع المعراج العلوي خلف كارفور بجوار المدرسة الأمريكية',
-          phones: '01004623737 - 01147589888',
-          whatsapp: '201004623737'
-        },
-        {
-          id: 'b3',
-          name: 'المهندسين',
-          address: '13 عمر طوسون متفرع من أحمد عرابي',
-          phones: '33028785 - 01142380701',
-          whatsapp: '201142380701'
-        },
-        {
-          id: 'b4',
-          name: 'حدائق الأهرام',
-          address: '13 ك لمسة أمل - بوابة منقرع',
-          phones: '01069956367 - 01142286660',
-          whatsapp: '201069956367'
-        },
-        {
-          id: 'b5',
-          name: 'إمبابة',
-          address: '75 شارع القومية العربية',
-          phones: '01026736716 - 0235444252',
-          whatsapp: '201026736716'
-        },
-        {
-          id: 'b6',
-          name: '6 أكتوبر',
-          address: 'محطة A1 - الياسمين - الحي العاشر بجوار مول المرشدي',
-          phones: '01062127185 - 01150185531',
-          whatsapp: '201062127185'
-        }
+        { id: 'b1', name: 'العجوزة (الفرع الرئيسي)', address: '66 أبو المحاسن الشاذلي خلف مسرح البالون', phones: '33037143 - 01112249139 - 01019842636', whatsapp: '201019842636' },
+        { id: 'b2', name: 'المعادي', address: '55 شارع المعراج العلوي خلف كارفور بجوار المدرسة الأمريكية', phones: '01004623737 - 01147589888', whatsapp: '201004623737' },
+        { id: 'b3', name: 'المهندسين', address: '13 عمر طوسون متفرع من أحمد عرابي', phones: '33028785 - 01142380701', whatsapp: '201142380701' },
+        { id: 'b4', name: 'حدائق الأهرام', address: '13 ك لمسة أمل - بوابة منقرع', phones: '01069956367 - 01142286660', whatsapp: '201069956367' },
+        { id: 'b5', name: 'إمبابة', address: '75 شارع القومية العربية', phones: '01026736716 - 0235444252', whatsapp: '201026736716' },
+        { id: 'b6', name: '6 أكتوبر', address: 'محطة A1 - الياسمين - الحي العاشر بجوار مول المرشدي', phones: '01062127185 - 01150185531', whatsapp: '201062127185' }
       ],
       categories: [
         { id: 'western', name: 'حلويات غربي' },
@@ -663,7 +592,6 @@
         { id: 'diet', name: 'نواشف ريجيم' }
       ],
       items: [
-        // 1. حلويات غربي
         { id: 1, cat: 'western', name: 'جاتوه أبيض', price: 25 },
         { id: 2, cat: 'western', name: 'جاتوه شوكولاته', price: 25 },
         { id: 3, cat: 'western', name: 'جاتوه فاكهه', price: 25 },
@@ -681,8 +609,6 @@
         { id: 15, cat: 'western', name: 'كشري حلو', price: 50 },
         { id: 16, cat: 'western', name: 'قشطوطه', price: 50 },
         { id: 17, cat: 'western', name: 'مدلعه', price: 50 },
-
-        // 2. حلويات شرقي
         { id: 18, cat: 'oriental', name: 'بسبوسة سادة', price: 160 },
         { id: 19, cat: 'oriental', name: 'بسبوسة بندق', price: 220 },
         { id: 20, cat: 'oriental', name: 'بسيمة مكسرات', price: 200 },
@@ -706,8 +632,6 @@
         { id: 38, cat: 'oriental', name: 'زلابيا', price: 140 },
         { id: 39, cat: 'oriental', name: 'صوابع زينب', price: 140 },
         { id: 40, cat: 'oriental', name: 'رموش الست', price: 180 },
-
-        // 3. تورته مقاس 24
         { id: 41, cat: 'cake24', name: 'تورته شوكولاته (24)', price: 350 },
         { id: 42, cat: 'cake24', name: 'تورته فاكهه (24)', price: 400 },
         { id: 43, cat: 'cake24', name: 'تورته نصف ونصف (24)', price: 350 },
@@ -715,8 +639,6 @@
         { id: 45, cat: 'cake24', name: 'تورته اوريو (24)', price: 350 },
         { id: 46, cat: 'cake24', name: 'تورته لوتس (24)', price: 350 },
         { id: 47, cat: 'cake24', name: 'تورته سنيكرز (24)', price: 400 },
-
-        // 4. تورته مقاس 26
         { id: 48, cat: 'cake26', name: 'تورته شوكولاته (26)', price: 450 },
         { id: 49, cat: 'cake26', name: 'تورته فاكهه (26)', price: 450 },
         { id: 50, cat: 'cake26', name: 'تورته نصف ونصف (26)', price: 450 },
@@ -727,22 +649,16 @@
         { id: 55, cat: 'cake26', name: 'تورته قلب (26)', price: 450 },
         { id: 56, cat: 'cake26', name: 'تورته لوتس (26)', price: 450 },
         { id: 57, cat: 'cake26', name: 'تورته سنيكرز (26)', price: 450 },
-
-        // 5. ساليزون
         { id: 58, cat: 'salison', name: 'ساليزون مشكل', price: 400 },
         { id: 59, cat: 'salison', name: 'بيتزا ساليزون', price: 400 },
         { id: 60, cat: 'salison', name: 'قلاب ساندويتش', price: 400 },
         { id: 61, cat: 'salison', name: 'مينى ساندويتش', price: 400 },
-
-        // 6. الدنش
         { id: 62, cat: 'danish', name: 'دنش كاستر سكر / مربى', price: 25 },
         { id: 63, cat: 'danish', name: 'دنش تفاح / قرفة', price: 25 },
         { id: 64, cat: 'danish', name: 'كيك ذره (بسيسه)', price: 110 },
         { id: 65, cat: 'danish', name: 'دنش سواريه (كيلو)', price: 350 },
         { id: 66, cat: 'danish', name: 'كب كيك', price: 12 },
         { id: 67, cat: 'danish', name: 'إنجلش كيك فانيلا / شوكولاتة', price: 55 },
-
-        // 7. مخبوزات
         { id: 68, cat: 'bakery', name: 'فينو', price: 1.5 },
         { id: 69, cat: 'bakery', name: 'فينو سمسم', price: 3 },
         { id: 70, cat: 'bakery', name: 'كيس فينو ردة 4 قطع', price: 10 },
@@ -764,8 +680,6 @@
         { id: 86, cat: 'bakery', name: 'ترسا عجوه', price: 14 },
         { id: 87, cat: 'bakery', name: 'مينى بيتزا (كيلو)', price: 170 },
         { id: 88, cat: 'bakery', name: 'قطعة بيتزا', price: 30 },
-
-        // 8. مخبوزات زبدة بلدي
         { id: 89, cat: 'butter', name: 'مينى باتيه', price: 200 },
         { id: 90, cat: 'butter', name: 'مينى باتيه سوسيس', price: 220 },
         { id: 91, cat: 'butter', name: 'مينى باتيه شيدر', price: 220 },
@@ -777,8 +691,6 @@
         { id: 97, cat: 'butter', name: 'كرواسون لحوم', price: 65 },
         { id: 98, cat: 'butter', name: 'مينى كرواسون شوكولاته', price: 350 },
         { id: 99, cat: 'butter', name: 'عجينه مل فاي', price: 200 },
-
-        // 9. البسكوت (سمن بلدي)
         { id: 100, cat: 'biscuits', name: 'نشادر', price: 230 },
         { id: 101, cat: 'biscuits', name: 'نشادر مدور (نواعم)', price: 230 },
         { id: 102, cat: 'biscuits', name: 'برتقال', price: 230 },
@@ -790,24 +702,18 @@
         { id: 108, cat: 'biscuits', name: 'شوكولاته', price: 230 },
         { id: 109, cat: 'biscuits', name: 'كوكيز فانيليا', price: 250 },
         { id: 110, cat: 'biscuits', name: 'كوكيز شوكولاته', price: 250 },
-
-        // 10. الكعك (سمن بلدي)
         { id: 111, cat: 'kahk', name: 'كعك سادة', price: 280 },
         { id: 112, cat: 'kahk', name: 'كعك عجوة', price: 280 },
         { id: 113, cat: 'kahk', name: 'كعك عجمية', price: 290 },
         { id: 114, cat: 'kahk', name: 'كعك ملبن', price: 280 },
         { id: 115, cat: 'kahk', name: 'كعك عين جمل', price: 400 },
         { id: 116, cat: 'kahk', name: 'كعك مكسرات', price: 350 },
-
-        // 11. بيتي فور وغريبة
         { id: 117, cat: 'petitfour', name: 'بيتي فور ممتاز', price: 300 },
         { id: 118, cat: 'petitfour', name: 'بيتي فور لوكس', price: 350 },
         { id: 119, cat: 'petitfour', name: 'سابليه', price: 400 },
         { id: 120, cat: 'petitfour', name: 'سابليه عين جمل', price: 400 },
         { id: 121, cat: 'petitfour', name: 'غريبة سادة', price: 300 },
         { id: 122, cat: 'petitfour', name: 'غريبة لوز', price: 350 },
-
-        // 12. منين (سمن بلدي)
         { id: 123, cat: 'menen', name: 'منين سادة', price: 200 },
         { id: 124, cat: 'menen', name: 'منين ينسون', price: 200 },
         { id: 125, cat: 'menen', name: 'منين ملبن', price: 200 },
@@ -818,8 +724,6 @@
         { id: 130, cat: 'menen', name: 'عجوة طويل', price: 200 },
         { id: 131, cat: 'menen', name: 'بوريك جبنة', price: 200 },
         { id: 132, cat: 'menen', name: 'بوريك زيتون', price: 200 },
-
-        // 13. البيتزا الإيطالي (وسط / كبير)
         { id: 133, cat: 'pizza', name: 'بيتزا تشيكن', price: 120, priceLarge: 155 },
         { id: 134, cat: 'pizza', name: 'بيتزا تشيكن باربيكيو', price: 125, priceLarge: 160 },
         { id: 135, cat: 'pizza', name: 'بيتزا تشيكن رانش', price: 125, priceLarge: 160 },
@@ -836,8 +740,6 @@
         { id: 146, cat: 'pizza', name: 'بيتزا مكس لحوم', price: 120, priceLarge: 160 },
         { id: 147, cat: 'pizza', name: 'بيتزا مشروم', price: 115, priceLarge: 150 },
         { id: 148, cat: 'pizza', name: 'بيتزا تونة', price: 150, priceLarge: 185 },
-
-        // 14. النواشف
         { id: 149, cat: 'dry', name: 'باتون ساليه', price: 140 },
         { id: 150, cat: 'dry', name: 'كرسينا سمسم', price: 130 },
         { id: 151, cat: 'dry', name: 'كرسينا سادة', price: 130 },
@@ -854,8 +756,6 @@
         { id: 162, cat: 'dry', name: 'شامي سادة', price: 140 },
         { id: 163, cat: 'dry', name: 'شامي سمسم', price: 140 },
         { id: 164, cat: 'dry', name: 'كعك شامي', price: 140 },
-
-        // 15. نواشف ريجيم
         { id: 165, cat: 'diet', name: 'كرسينا سن', price: 130 },
         { id: 166, cat: 'diet', name: 'توست سن', price: 130 },
         { id: 167, cat: 'diet', name: 'توست براون', price: 130 },
@@ -867,24 +767,13 @@
     };
 
     const CAT_ICONS = {
-      western: 'fa-cake-slice',
-      oriental: 'fa-star-and-crescent',
-      cake24: 'fa-cake-candles',
-      cake26: 'fa-birthday-cake',
-      salison: 'fa-bread-slice',
-      danish: 'fa-cookie',
-      bakery: 'fa-wheat-awn',
-      butter: 'fa-cheese',
-      biscuits: 'fa-cookie-bite',
-      kahk: 'fa-circle-dot',
-      petitfour: 'fa-gem',
-      menen: 'fa-plate-wheat',
-      pizza: 'fa-pizza-slice',
-      dry: 'fa-baguette',
-      diet: 'fa-leaf'
+      western: 'fa-cake-slice', oriental: 'fa-star-and-crescent', cake24: 'fa-cake-candles',
+      cake26: 'fa-birthday-cake', salison: 'fa-bread-slice', danish: 'fa-cookie',
+      bakery: 'fa-wheat-awn', butter: 'fa-cheese', biscuits: 'fa-cookie-bite',
+      kahk: 'fa-circle-dot', petitfour: 'fa-gem', menen: 'fa-plate-wheat',
+      pizza: 'fa-pizza-slice', dry: 'fa-baguette', diet: 'fa-leaf'
     };
 
-    // Load State
     let appData = loadData();
     let activeCat = 'all';
     let searchText = '';
@@ -904,7 +793,10 @@
       applyAllUI();
     }
 
-    // Apply Settings, Colors, Content
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     function applyAllUI() {
       const s = appData.settings;
       document.documentElement.style.setProperty('--primary', s.primary);
@@ -1005,21 +897,17 @@
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map(item => {
         const icon = CAT_ICONS[item.cat] || 'fa-utensils';
+        const catLabel = escapeAttr(catMap[item.cat] || '');
+        const fallbackHtml = `<div class="w-full h-12 rounded-xl bg-primary-soft text-primary flex items-center justify-between px-3 mb-3"><span class="text-[11px] font-extrabold">${catLabel}</span><i class="fa-solid ${icon} text-secondary"></i></div>`;
+
         const imgBlock = item.img
-          ? `<img src="${item.img}" alt="${item.name}" class="w-full h-36 object-cover rounded-2xl mb-3" onerror="this.style.display='none'" />`
-          : `<div class="w-full h-12 rounded-xl bg-primary-soft text-primary flex items-center justify-between px-3 mb-3">
-               <span class="text-[11px] font-extrabold">${catMap[item.cat] || ''}</span>
-               <i class="fa-solid ${icon} text-secondary"></i>
-             </div>`;
+          ? `<img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.name)}" class="w-full h-36 object-cover rounded-2xl mb-3" onerror="this.outerHTML=${JSON.stringify(fallbackHtml)}" />`
+          : fallbackHtml;
 
         const actionButtons = item.priceLarge
           ? `<div class="grid grid-cols-2 gap-2 mt-auto pt-3 border-t border-secondary/15">
-               <button onclick="addToCart(${item.id}, 'وسط', ${item.price})" class="bg-secondary-soft hover:bg-secondary text-secondary-dark hover:text-white border border-secondary/30 py-2 rounded-xl text-xs font-extrabold transition">
-                 وسط: ${item.price} ج
-               </button>
-               <button onclick="addToCart(${item.id}, 'كبير', ${item.priceLarge})" class="bg-primary-soft hover:bg-primary text-primary hover:text-white border border-primary/30 py-2 rounded-xl text-xs font-extrabold transition">
-                 كبير: ${item.priceLarge} ج
-               </button>
+               <button onclick="addToCart(${item.id}, 'وسط', ${item.price})" class="bg-secondary-soft hover:bg-secondary text-secondary-dark hover:text-white border border-secondary/30 py-2 rounded-xl text-xs font-extrabold transition">وسط: ${item.price} ج</button>
+               <button onclick="addToCart(${item.id}, 'كبير', ${item.priceLarge})" class="bg-primary-soft hover:bg-primary text-primary hover:text-white border border-primary/30 py-2 rounded-xl text-xs font-extrabold transition">كبير: ${item.priceLarge} ج</button>
              </div>`
           : `<div class="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-secondary/15">
                <div><span class="text-xl font-black text-secondary-dark">${item.price}</span> <span class="text-xs font-bold opacity-70">ج.م</span></div>
@@ -1031,7 +919,7 @@
         return `
           <article class="product-card bg-white custom-radius p-4 border border-secondary/20 shadow-sm flex flex-col">
             ${imgBlock}
-            <h3 class="font-black text-sm sm:text-base leading-snug mb-2">${item.name}</h3>
+            <h3 class="font-black text-sm sm:text-base leading-snug mb-2">${escapeAttr(item.name)}</h3>
             ${actionButtons}
           </article>
         `;
@@ -1047,15 +935,15 @@
               <i class="fa-solid fa-store"></i>
             </div>
             <div>
-              <h3 class="font-black text-base">${b.name}</h3>
-              <span class="text-[11px] font-bold text-secondary-dark">الخط الساخن: ${appData.settings.hotline}</span>
+              <h3 class="font-black text-base">${escapeAttr(b.name)}</h3>
+              <span class="text-[11px] font-bold text-secondary-dark">الخط الساخن: ${escapeAttr(appData.settings.hotline)}</span>
             </div>
           </div>
           <p class="text-xs sm:text-sm opacity-80 leading-relaxed mb-3 flex-1">
-            <i class="fa-solid fa-location-dot text-primary ml-1"></i>${b.address}
+            <i class="fa-solid fa-location-dot text-primary ml-1"></i>${escapeAttr(b.address)}
           </p>
           <div class="bg-white p-2.5 rounded-xl text-xs font-bold mb-3 border border-secondary/15" dir="ltr">
-            <i class="fa-solid fa-phone text-secondary mr-1"></i> ${b.phones}
+            <i class="fa-solid fa-phone text-secondary mr-1"></i> ${escapeAttr(b.phones)}
           </div>
           <div class="flex gap-2">
             <a href="tel:${(b.phones.split('-')[0] || appData.settings.hotline).trim()}" class="flex-1 text-center bg-secondary hover:bg-secondary-dark text-white py-2 rounded-xl text-xs font-extrabold transition">
@@ -1071,10 +959,9 @@
 
     function renderCartBranchSelect() {
       const sel = document.getElementById('cartBranchSelect');
-      sel.innerHTML = appData.branches.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+      sel.innerHTML = appData.branches.map(b => `<option value="${b.id}">${escapeAttr(b.name)}</option>`).join('');
     }
 
-    // Search
     ['searchInput', 'mobileSearchInput'].forEach(id => {
       document.getElementById(id).addEventListener('input', e => {
         searchText = e.target.value.trim();
@@ -1089,17 +976,13 @@
       setCat('all');
     }
 
-    // Cart Logic
     function addToCart(id, size, price) {
       const item = appData.items.find(i => i.id === id);
       if (!item) return;
       const key = size ? `${id}-${size}` : `${id}`;
       const existing = cart.find(c => c.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ key, name: size ? `${item.name} (${size})` : item.name, price, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: size ? `${item.name} (${size})` : item.name, price, qty: 1 });
       updateCartUI();
       showToast(`تمت إضافة "${item.name}" للسلة`);
     }
@@ -1126,7 +1009,7 @@
       box.innerHTML = cart.map(c => `
         <div class="bg-white p-3 rounded-2xl border border-secondary/20 flex items-center justify-between gap-2 shadow-sm">
           <div class="min-w-0 flex-1">
-            <div class="font-extrabold text-sm truncate">${c.name}</div>
+            <div class="font-extrabold text-sm truncate">${escapeAttr(c.name)}</div>
             <div class="text-xs font-bold text-secondary-dark">${c.price} ج × ${c.qty} = <span class="text-primary">${c.price * c.qty} ج</span></div>
           </div>
           <div class="flex items-center gap-1.5">
@@ -1169,7 +1052,6 @@
       window.open(`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    // ==================== ADMIN CMS LOGIC ====================
     function openAdmin() {
       const modal = document.getElementById('adminBackdrop');
       modal.classList.remove('hidden');
@@ -1264,15 +1146,17 @@
       const list = document.getElementById('adminCatList');
       list.innerHTML = appData.categories.map(c => `
         <span class="inline-flex items-center gap-1.5 bg-white border border-secondary/30 px-3 py-1 rounded-full text-xs font-bold">
-          ${c.name}
+          ${escapeAttr(c.name)}
           <button onclick="deleteCategory('${c.id}')" class="text-red-500 hover:text-red-700"><i class="fa-solid fa-xmark"></i></button>
         </span>
       `).join('');
 
       const newSel = document.getElementById('newItemCat');
       const filterSel = document.getElementById('adminFilterCat');
-      newSel.innerHTML = appData.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      filterSel.innerHTML = `<option value="all">كل الأقسام</option>` + appData.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      const prevFilter = filterSel.value || 'all';
+      newSel.innerHTML = appData.categories.map(c => `<option value="${c.id}">${escapeAttr(c.name)}</option>`).join('');
+      filterSel.innerHTML = `<option value="all">كل الأقسام</option>` + appData.categories.map(c => `<option value="${c.id}">${escapeAttr(c.name)}</option>`).join('');
+      filterSel.value = prevFilter;
     }
 
     function addCategory() {
@@ -1321,21 +1205,28 @@
       box.innerHTML = items.map(i => `
         <div class="bg-white p-2.5 rounded-xl border border-secondary/20 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 flex-1 min-w-[160px]">
-            ${i.img ? `<img src="${i.img}" alt="${i.name}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-secondary/20" />` : `<span class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-image"></i></span>`}
-            <span class="font-bold">${i.name}</span>
+            ${i.img
+              ? `<img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-secondary/20" onerror="this.outerHTML='<span class=\\'w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0\\'><i class=\\'fa-solid fa-image\\'></i></span>'" />`
+              : `<span class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-image"></i></span>`}
+            <span class="font-bold">${escapeAttr(i.name)}</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <input type="text" value="${i.img || ''}" placeholder="images/item.jpg أو رابط" onchange="updateItemImg(${i.id}, this.value)" class="w-36 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 text-[11px]" dir="ltr" />
-            <label class="cursor-pointer bg-primary-soft hover:bg-primary text-primary hover:text-white px-2.5 py-1 rounded-lg font-bold transition" title="رفع صورة من الجهاز">
-              <i class="fa-solid fa-upload"></i>
-              <input type="file" accept="image/*" class="hidden" onchange="uploadItemImg(${i.id}, event)" />
-            </label>
+            <input type="text" value="${escapeAttr(i.img || '')}" placeholder="images/item.jpg أو رابط" onchange="updateItemImg(${i.id}, this.value)" class="w-36 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 text-[11px]" dir="ltr" />
+            <button type="button" onclick="triggerItemImgUpload(${i.id})" class="bg-primary-soft hover:bg-primary text-primary hover:text-white px-2.5 py-1 rounded-lg font-bold transition" title="رفع صورة من الجهاز">
+              <i class="fa-solid fa-upload ml-1"></i>رفع
+            </button>
+            <input id="itemImgFile-${i.id}" type="file" accept="image/*" class="hidden" onchange="uploadItemImg(${i.id}, event)" />
             <input type="number" step="0.5" value="${i.price}" onchange="updateItemPrice(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" />
             ${i.priceLarge ? `<input type="number" step="0.5" value="${i.priceLarge}" onchange="updateItemPriceLarge(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" title="سعر الكبير" />` : ''}
             <button onclick="deleteItem(${i.id})" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('');
+    }
+
+    function triggerItemImgUpload(id) {
+      const input = document.getElementById(`itemImgFile-${id}`);
+      if (input) input.click();
     }
 
     function updateItemImg(id, val) {
@@ -1399,7 +1290,7 @@
         <div class="bg-white p-3 rounded-xl border border-secondary/20 flex items-center justify-between text-xs font-bold">
           <div class="flex items-center gap-2">
             <span class="w-4 h-4 rounded-full" style="background:${b.color}"></span>
-            <span>${b.label}</span>
+            <span>${escapeAttr(b.label)}</span>
             <span class="opacity-60">(${b.location === 'nav' ? 'Navbar' : 'Hero'})</span>
           </div>
           <button onclick="deleteCustomButton(${b.id})" class="text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
@@ -1434,8 +1325,8 @@
       box.innerHTML = appData.branches.map(b => `
         <div class="bg-white p-3 rounded-xl border border-secondary/20 flex items-center justify-between text-xs">
           <div>
-            <div class="font-black">${b.name}</div>
-            <div class="opacity-70">${b.address} | ${b.phones}</div>
+            <div class="font-black">${escapeAttr(b.name)}</div>
+            <div class="opacity-70">${escapeAttr(b.address)} | ${escapeAttr(b.phones)}</div>
           </div>
           <button onclick="deleteBranch('${b.id}')" class="text-red-500 p-1.5"><i class="fa-solid fa-trash"></i></button>
         </div>
@@ -1449,7 +1340,6 @@
       showToast('تم حذف الفرع');
     }
 
-    // Backup & Firebase Sync
     function exportBackup() {
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1550,7 +1440,6 @@
       toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
     }
 
-    // Boot
     document.getElementById('footerYear').textContent = new Date().getFullYear();
     applyAllUI();
     updateCartUI();
