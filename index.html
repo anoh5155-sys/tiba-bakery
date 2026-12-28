@@ -55,13 +55,6 @@
       box-shadow: 0 8px 20px rgba(107, 63, 160, 0.35);
     }
 
-    .hero-bg {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(107, 63, 160, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 15% 80%, rgba(184, 138, 91, 0.14) 0%, transparent 45%),
-        linear-gradient(180deg, #FFFFFF 0%, var(--bg-cream) 100%);
-    }
-
     .product-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -163,61 +156,53 @@
     </div>
   </header>
 
-  <!-- ==================== 3. HERO SECTION ==================== -->
-  <section id="home" class="hero-bg relative overflow-hidden border-b border-secondary/15">
+  <!-- ==================== 3. HERO SECTION (صورة كاملة بعرض الهيدر) ==================== -->
+  <section id="home" class="relative overflow-hidden border-b border-secondary/15 bg-black">
     <!-- Hanging 27 Years Ribbon -->
-    <div class="hidden md:flex flex-col items-center justify-start ribbon-27 w-20 h-28 text-white pt-4 absolute top-0 right-10 lg:right-20 z-20 select-none">
+    <div class="hidden md:flex flex-col items-center justify-start ribbon-27 w-20 h-28 text-white pt-4 absolute top-0 right-10 lg:right-20 z-30 select-none">
       <span class="text-3xl font-black leading-none">27</span>
       <span class="text-[10px] font-bold mt-0.5 text-center leading-tight">سنة من<br>التميز</span>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Text -->
-        <div class="lg:col-span-6 text-center lg:text-right order-2 lg:order-1">
-          <div class="inline-flex items-center gap-2 bg-secondary-soft border border-secondary/30 text-secondary-dark px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-4">
-            <i class="fa-solid fa-award text-primary"></i>
-            <span id="heroBadge">مخبوزات طيبة • 27 سنة من الجودة والتميز</span>
-          </div>
+    <!-- صورة الهيدر بعرض الشاشة بالكامل -->
+    <img id="heroImg"
+         src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80"
+         alt="مخبوزات طيبة"
+         class="absolute inset-0 w-full h-full object-cover object-center"
+         onerror="this.src='https://placehold.co/1600x700/FAF6F2/6B3FA0?text=TIBA+Bakery'" />
 
-          <h1 id="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] text-primary mb-3">
-            "طعم يفرح"
-          </h1>
-          <p id="heroSubtitle" class="text-base sm:text-lg text-[var(--text-dark)]/80 font-semibold leading-relaxed max-w-xl mx-auto lg:mx-0 mb-7">
-            من الفينو للجاتوه — مخبوزات طازجة يومياً، حلويات شرقية وغربية، تورت ومناسبات، نواعم سمن بلدي، وبيتزا إيطالي بالتعاون مع علامتنا ريجوزا (Rigosa) في 6 فروع لخدمتكم.
-          </p>
+    <!-- طبقة تظليل خفيفة عشان الكلام يبان بوضوح فوق الصورة -->
+    <div class="absolute inset-0 bg-gradient-to-l from-black/75 via-black/45 to-black/35"></div>
 
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <a href="#menu" class="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base shadow-lg transition hover:-translate-y-0.5">
-              <i class="fa-solid fa-utensils"></i>
-              <span>تصفح المنيو</span>
-            </a>
-            <a id="heroHotlineBtn" href="tel:17548" class="inline-flex items-center gap-2 bg-white hover:bg-primary-soft text-primary border-2 border-primary/30 px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition">
-              <i class="fa-solid fa-phone-volume"></i>
-              <span>اتصل: <span id="heroHotlineText" dir="ltr">17548</span></span>
-            </a>
-            <span id="customHeroButtons" class="flex flex-wrap items-center justify-center lg:justify-start gap-3"></span>
-          </div>
-        </div>
+    <!-- المحتوى فوق الصورة -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center lg:text-right text-white">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-4">
+        <i class="fa-solid fa-award text-amber-300"></i>
+        <span id="heroBadge">مخبوزات طيبة • 27 سنة من الجودة والتميز</span>
+      </div>
 
-        <!-- Hero Image -->
-        <div class="lg:col-span-6 order-1 lg:order-2">
-          <div class="relative mx-auto max-w-lg lg:max-w-none">
-            <div class="custom-radius overflow-hidden border-4 border-white shadow-2xl bg-white relative">
-              <img id="heroImg" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=80" alt="مخبوزات طيبة" class="w-full h-[270px] sm:h-[360px] lg:h-[400px] object-cover" onerror="this.src='https://placehold.co/800x500/FAF6F2/6B3FA0?text=TIBA+Bakery'" />
-              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 text-white flex items-end justify-between">
-                <div>
-                  <span class="bg-primary text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">طازج يومياً</span>
-                  <h3 id="heroTotalItemsText" class="text-lg font-black mt-1">15 قسماً وأكثر من 140 صنفاً</h3>
-                </div>
-                <div class="bg-white text-primary px-3 py-1.5 rounded-xl text-center font-black shadow">
-                  <div id="heroImgHotline" class="text-lg leading-none" dir="ltr">17548</div>
-                  <div class="text-[9px] text-secondary-dark">الخط الساخن</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <h1 id="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] text-white mb-3 drop-shadow">
+        "طعم يفرح"
+      </h1>
+      <p id="heroSubtitle" class="text-base sm:text-lg text-white/90 font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+        من الفينو للجاتوه — مخبوزات طازجة يومياً، حلويات شرقية وغربية، تورت ومناسبات، نواعم سمن بلدي، وبيتزا إيطالي بالتعاون مع علامتنا ريجوزا (Rigosa) في 6 فروع لخدمتكم.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+        <a href="#menu" class="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base shadow-lg transition hover:-translate-y-0.5">
+          <i class="fa-solid fa-utensils"></i>
+          <span>تصفح المنيو</span>
+        </a>
+        <a id="heroHotlineBtn" href="tel:17548" class="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-primary px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>اتصل: <span id="heroHotlineText" dir="ltr">17548</span></span>
+        </a>
+        <span id="customHeroButtons" class="flex flex-wrap items-center justify-center lg:justify-start gap-3"></span>
+      </div>
+
+      <div class="mt-8 inline-flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl text-xs font-bold">
+        <span class="bg-primary text-white px-2.5 py-0.5 rounded-full">طازج يومياً</span>
+        <span id="heroTotalItemsText">15 قسماً و 171 صنفاً</span>
       </div>
     </div>
   </section>
@@ -443,7 +428,7 @@
               <textarea id="cfgSubtitle" rows="2" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-sm"></textarea>
             </label>
             <label class="block text-xs font-bold">
-              صورة الهيرو (رابط URL)
+              صورة الهيرو (رابط URL أو مسار images/hero.jpg)
               <input id="cfgHeroImg" type="text" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
             </label>
             <label class="block text-xs font-bold">
@@ -611,7 +596,7 @@
         slogan: '"طعم يفرح"',
         subtitle: 'من الفينو للجاتوه — مخبوزات طازجة يومياً، حلويات شرقية وغربية، تورت ومناسبات، نواعم سمن بلدي، وبيتزا إيطالي بالتعاون مع علامتنا ريجوزا (Rigosa) في 6 فروع لخدمتكم.',
         hotline: '17548',
-        heroImg: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=80',
+        heroImg: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80',
         logoImg: ''
       },
       firebase: { apiKey: '', projectId: '', dbUrl: '' },
@@ -930,7 +915,7 @@
       document.getElementById('heroSubtitle').textContent = s.subtitle;
       document.getElementById('heroImg').src = s.heroImg || DEFAULT_DATA.settings.heroImg;
 
-      ['topHotlineText', 'heroHotlineText', 'heroImgHotline', 'footerHotlineText', 'cartHotlineText'].forEach(id => {
+      ['topHotlineText', 'heroHotlineText', 'footerHotlineText', 'cartHotlineText'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = s.hotline;
       });
@@ -1335,14 +1320,46 @@
       const box = document.getElementById('adminItemsList');
       box.innerHTML = items.map(i => `
         <div class="bg-white p-2.5 rounded-xl border border-secondary/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="font-bold flex-1 min-w-[140px]">${i.name}</div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[160px]">
+            ${i.img ? `<img src="${i.img}" alt="${i.name}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-secondary/20" />` : `<span class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-image"></i></span>`}
+            <span class="font-bold">${i.name}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input type="text" value="${i.img || ''}" placeholder="images/item.jpg أو رابط" onchange="updateItemImg(${i.id}, this.value)" class="w-36 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 text-[11px]" dir="ltr" />
+            <label class="cursor-pointer bg-primary-soft hover:bg-primary text-primary hover:text-white px-2.5 py-1 rounded-lg font-bold transition" title="رفع صورة من الجهاز">
+              <i class="fa-solid fa-upload"></i>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadItemImg(${i.id}, event)" />
+            </label>
             <input type="number" step="0.5" value="${i.price}" onchange="updateItemPrice(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" />
             ${i.priceLarge ? `<input type="number" step="0.5" value="${i.priceLarge}" onchange="updateItemPriceLarge(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" title="سعر الكبير" />` : ''}
             <button onclick="deleteItem(${i.id})" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('');
+    }
+
+    function updateItemImg(id, val) {
+      const item = appData.items.find(i => i.id === id);
+      if (!item) return;
+      item.img = val.trim();
+      saveData();
+      renderAdminItems();
+      showToast('تم تحديث صورة الصنف');
+    }
+
+    function uploadItemImg(id, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const item = appData.items.find(i => i.id === id);
+        if (!item) return;
+        item.img = e.target.result;
+        saveData();
+        renderAdminItems();
+        showToast('تم رفع صورة الصنف');
+      };
+      reader.readAsDataURL(file);
     }
 
     function updateItemPrice(id, val) {
