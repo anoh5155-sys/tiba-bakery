@@ -1,1448 +1,1065 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مخبوزات طيبة TIBA | من الفينو للجاتوه - 27 سنة من الجودة والتميز</title>
-  <!-- Google Fonts: Cairo -->
+  <title>طيبة من الفينو للجاتوه | المنيو الإلكتروني</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #6B3FA0;
-      --primary-dark: #4D2B78;
-      --primary-soft: #F3EDF9;
-      --secondary: #B88A5B;
-      --secondary-dark: #9A6F43;
-      --secondary-soft: #FAF3EB;
-      --bg-cream: #FAF6F2;
-      --surface: #FFFFFF;
-      --text-dark: #2D1F3D;
-      --radius: 1.25rem;
+      --primary: #8b1e2d;
+      --primary-dark: #63121e;
+      --accent: #d4a054;
+      --bg: #faf6f1;
+      --card: #ffffff;
+      --text: #2a1d17;
+      --muted: #6e5b52;
+      --border: #e7ddd4;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(42, 29, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
     }
 
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-dark);
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    .bg-primary { background-color: var(--primary); }
-    .bg-primary-dark { background-color: var(--primary-dark); }
-    .bg-primary-soft { background-color: var(--primary-soft); }
-    .text-primary { color: var(--primary); }
-    .border-primary { border-color: var(--primary); }
-
-    .bg-secondary { background-color: var(--secondary); }
-    .bg-secondary-dark { background-color: var(--secondary-dark); }
-    .bg-secondary-soft { background-color: var(--secondary-soft); }
-    .text-secondary { color: var(--secondary); }
-    .text-secondary-dark { color: var(--secondary-dark); }
-    .border-secondary { border-color: var(--secondary); }
-
-    .custom-radius { border-radius: var(--radius); }
-
-    .ribbon-27 {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-      box-shadow: 0 8px 20px rgba(107, 63, 160, 0.35);
+    /* Header & Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
     }
 
-    .product-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(45, 31, 61, 0.10);
+    .topbar-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .drawer-panel { transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
-    .backdrop-fade { transition: opacity 0.28s ease; }
-
-    @keyframes toastIn {
-      from { transform: translate(-50%, 20px); opacity: 0; }
-      to { transform: translate(-50%, 0); opacity: 1; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .toast-in { animation: toastIn 0.25s ease forwards; }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      border: 2px solid var(--accent);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #2a1d17;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: #c62828;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 20px;
+      max-width: 780px;
+    }
+
+    .badge-years {
+      display: inline-block;
+      background: var(--accent);
+      color: #2a1d17;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-content h2 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 16px;
+      opacity: 0.95;
+      margin-bottom: 20px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    /* Controls */
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 190px;
+      background: #f2ebe4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-cat-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(42, 29, 23, 0.8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* Branches & Footer */
+    .branches {
+      margin-top: 48px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .branches h3 {
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .branch-item {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .branch-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 13px;
+    }
+
+    /* CMS Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    /* Upload Plus Button */
+    .upload-plus-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .upload-plus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f5ece3;
+      color: var(--primary);
+      border: 2px dashed var(--primary);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-plus-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .upload-plus-btn .plus-icon {
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .preview-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f2ebe4;
+    }
+
+    .admin-item-row {
+      display: grid;
+      grid-template-columns: 64px 1.2fr 0.7fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfaf8;
+    }
+
+    .admin-item-row img {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .admin-item-row {
+        grid-template-columns: 58px 1fr;
+      }
+      .admin-item-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
-<body class="antialiased">
+<body>
 
-  <!-- ==================== 1. TOP ANNOUNCEMENT & HOTLINE BAR ==================== -->
-  <div class="bg-primary text-white text-xs sm:text-sm py-2 px-4 relative z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-3">
-        <a id="topHotlineLink" href="tel:17548" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 transition px-3 py-1 rounded-full font-bold">
-          <i class="fa-solid fa-phone-volume text-amber-200 animate-pulse"></i>
-          <span>الخط الساخن: <strong id="topHotlineText" dir="ltr">17548</strong></span>
-        </a>
-        <span class="hidden md:inline-flex items-center gap-1.5 text-white/95 text-xs font-semibold">
-          <i class="fa-solid fa-award text-amber-200"></i>
-          <span id="topBadgeText">27 سنة من الجودة والتميز</span>
-        </span>
-      </div>
-      <div class="flex items-center gap-2 mr-auto sm:mr-0">
-        <a href="https://www.facebook.com/tiba.bakes" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white text-xs font-bold" dir="ltr">
-          <span>@tiba.bakes</span>
-          <i class="fa-brands fa-facebook"></i>
-        </a>
-        <button onclick="openAdmin()" class="inline-flex items-center gap-1.5 bg-white text-primary hover:bg-secondary-soft transition px-3 py-1 rounded-full text-xs font-extrabold shadow-sm">
-          <i class="fa-solid fa-sliders"></i>
-          <span>لوحة التحكم</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 2. MAIN STICKY NAVBAR ==================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-secondary/20 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-3">
-        <a href="#home" class="flex items-center gap-3 shrink-0">
-          <img id="navLogoImg" src="" alt="طيبة TIBA" class="hidden h-12 w-auto object-contain rounded-lg" />
-          <div id="navLogoText" class="flex flex-col leading-none">
-            <div class="flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-black text-secondary">طيبة</span>
-              <span class="text-lg sm:text-xl font-extrabold text-secondary/80" dir="ltr">TIBA</span>
-            </div>
-            <span class="text-[10px] sm:text-[11px] font-bold text-primary mt-0.5">مخبوزات • من الفينو للجاتوه</span>
-          </div>
-          <span class="hidden sm:inline-flex items-center gap-1 bg-secondary-soft border border-secondary/30 text-secondary-dark px-2.5 py-1 rounded-xl text-[10px] font-extrabold">
-            <i class="fa-solid fa-wheat-awn"></i>
-            ريجوزا Rigosa
-          </span>
-        </a>
-
-        <nav class="hidden lg:flex items-center gap-1 text-sm font-bold" id="desktopNavLinks">
-          <a href="#home" class="px-3 py-2 rounded-xl bg-primary-soft text-primary">الرئيسية</a>
-          <a href="#menu" class="px-3 py-2 rounded-xl hover:bg-primary-soft hover:text-primary transition">المنيو</a>
-          <a href="#branches" class="px-3 py-2 rounded-xl hover:bg-primary-soft hover:text-primary transition">الفروع (<span id="navBranchCount">6</span>)</a>
-          <span id="customNavButtons" class="flex items-center gap-1"></span>
-        </nav>
-
-        <div class="flex items-center gap-2">
-          <div class="hidden md:flex items-center relative">
-            <input id="searchInput" type="text" placeholder="ابحث في المنيو..." class="w-48 lg:w-56 bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-full py-2 pr-9 pl-4 text-xs sm:text-sm outline-none transition" />
-            <i class="fa-solid fa-magnifying-glass text-secondary absolute right-3.5 text-xs"></i>
-          </div>
-
-          <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span class="hidden sm:inline">السلة</span>
-            <span id="cartCount" class="absolute -top-1.5 -left-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-primary text-white text-[11px] font-black flex items-center justify-center border-2 border-white">0</span>
-          </button>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" id="siteLogo">طيبة</div>
+        <div class="brand-title">
+          <h1 id="siteName">طيبة من الفينو للجاتوه</h1>
+          <span id="siteSubtitle">27 سنة خبرة في المخبوزات والحلويات</span>
         </div>
       </div>
-
-      <div class="pb-3 md:hidden relative">
-        <input id="mobileSearchInput" type="text" placeholder="ابحث عن تورتة، جاتوه، بيتزا، فينو..." class="w-full bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-full py-2 pr-9 pl-4 text-sm outline-none" />
-        <i class="fa-solid fa-magnifying-glass text-secondary absolute right-3.5 top-2.5 text-sm"></i>
+      <div class="top-actions">
+        <a class="btn btn-accent" href="tel:17548">الخط الساخن: 17548</a>
+        <button class="btn btn-primary" onclick="openAdmin()">⚙️ لوحة التحكم (+ رفع صور)</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 3. HERO SECTION (صورة كاملة بعرض الهيدر) ==================== -->
-  <section id="home" class="relative overflow-hidden border-b border-secondary/15 bg-black">
-    <div class="hidden md:flex flex-col items-center justify-start ribbon-27 w-20 h-28 text-white pt-4 absolute top-0 right-10 lg:right-20 z-30 select-none">
-      <span class="text-3xl font-black leading-none">27</span>
-      <span class="text-[10px] font-bold mt-0.5 text-center leading-tight">سنة من<br>التميز</span>
-    </div>
-
-    <img id="heroImg"
-         src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80"
-         alt="مخبوزات طيبة"
-         class="absolute inset-0 w-full h-full object-cover object-center"
-         onerror="this.src='https://placehold.co/1600x700/FAF6F2/6B3FA0?text=TIBA+Bakery'" />
-
-    <div class="absolute inset-0 bg-gradient-to-l from-black/75 via-black/45 to-black/35"></div>
-
-    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center lg:text-right text-white">
-      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-4">
-        <i class="fa-solid fa-award text-amber-300"></i>
-        <span id="heroBadge">مخبوزات طيبة • 27 سنة من الجودة والتميز</span>
-      </div>
-
-      <h1 id="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] text-white mb-3 drop-shadow">
-        "طعم يفرح"
-      </h1>
-      <p id="heroSubtitle" class="text-base sm:text-lg text-white/90 font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
-        من الفينو للجاتوه — مخبوزات طازجة يومياً، حلويات شرقية وغربية، تورت ومناسبات، نواعم سمن بلدي، وبيتزا إيطالي بالتعاون مع علامتنا ريجوزا (Rigosa) في 6 فروع لخدمتكم.
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-        <a href="#menu" class="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-dark text-white px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base shadow-lg transition hover:-translate-y-0.5">
-          <i class="fa-solid fa-utensils"></i>
-          <span>تصفح المنيو</span>
-        </a>
-        <a id="heroHotlineBtn" href="tel:17548" class="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-primary px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition">
-          <i class="fa-solid fa-phone-volume"></i>
-          <span>اتصل: <span id="heroHotlineText" dir="ltr">17548</span></span>
-        </a>
-        <span id="customHeroButtons" class="flex flex-wrap items-center justify-center lg:justify-start gap-3"></span>
-      </div>
-
-      <div class="mt-8 inline-flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl text-xs font-bold">
-        <span class="bg-primary text-white px-2.5 py-0.5 rounded-full">طازج يومياً</span>
-        <span id="heroTotalItemsText">15 قسماً و 171 صنفاً</span>
-      </div>
+  <!-- Hero Banner -->
+  <section class="hero">
+    <img id="heroBg" class="hero-bg" src="" alt="طيبة من الفينو للجاتوه" />
+    <div class="hero-content">
+      <div class="badge-years" id="heroBadge">27 سنة معاكم من الفينو للجاتوه</div>
+      <h2 id="heroTitle">أشهى المخبوزات والتورت والجاتوهات الطازجة يومياً</h2>
+      <p id="heroDesc">اطلب الآن عبر الواتساب أو من أقرب فرع في القاهرة الكبرى</p>
+      <a href="#menu" class="btn btn-accent">تصفح المنيو</a>
     </div>
   </section>
 
-  <!-- ==================== 4. MENU SECTION ==================== -->
-  <section id="menu" class="py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-        <div>
-          <span class="text-primary text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-            <i class="fa-solid fa-book-open"></i>
-            الأسعار الرسمية الكاملة (ج.م)
-          </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black mt-1">المنيو الإلكتروني</h2>
-        </div>
-        <div class="text-xs font-bold bg-secondary-soft text-secondary-dark border border-secondary/30 px-3.5 py-2 rounded-xl">
-          <i class="fa-solid fa-cake-candles ml-1"></i>
-          تورتات المناسبات: إضافة صورة 150ج • مكسرات 250ج
-        </div>
-      </div>
-
-      <div class="mb-7 overflow-x-auto no-scrollbar pb-2">
-        <div id="categoryPills" class="flex items-center gap-2 min-w-max"></div>
-      </div>
-
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
-
-      <div id="emptyState" class="hidden text-center py-14 bg-white custom-radius border border-dashed border-secondary/40">
-        <i class="fa-solid fa-magnifying-glass text-3xl text-primary mb-2"></i>
-        <h3 class="text-lg font-extrabold">لم نجد أصناف مطابقة لبحثك</h3>
-        <button onclick="resetSearch()" class="mt-3 bg-primary text-white px-5 py-2 rounded-full text-sm font-bold">عرض كل الأصناف</button>
-      </div>
+  <!-- Menu Section -->
+  <main class="container" id="menu">
+    <div class="menu-controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن صنف (مثلاً: ميل فاي، تورتة، فينو...)" oninput="renderMenu()" />
     </div>
-  </section>
 
-  <!-- ==================== 5. BRANCHES SECTION ==================== -->
-  <section id="branches" class="py-12 sm:py-16 bg-white border-t border-secondary/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-flex items-center gap-1.5 bg-primary-soft text-primary px-3.5 py-1 rounded-full text-xs font-extrabold mb-2">
-          <i class="fa-solid fa-location-dot"></i>
-          <span id="branchesSectionBadge">6 فروع رسمية في خدمتكم</span>
-        </span>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black">فروع مخبوزات طيبة</h2>
-      </div>
-      <div id="branchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
+    <div class="cats" id="catFilters"></div>
+    <div class="grid" id="menuGrid"></div>
 
-  <!-- ==================== 6. FOOTER ==================== -->
-  <footer class="bg-[#241634] text-white py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="text-center md:text-right">
-        <div class="flex items-baseline justify-center md:justify-start gap-2">
-          <span class="text-3xl font-black text-[#D4B08C]">طيبة</span>
-          <span class="text-xl font-extrabold text-white/80" dir="ltr">TIBA</span>
-          <span class="text-xs bg-white/10 text-[#D4B08C] px-2 py-0.5 rounded-lg font-bold mr-1">ريجوزا Rigosa</span>
-        </div>
-        <p class="text-sm text-white/80 mt-1">مخبوزات من الفينو للجاتوه • "طعم يفرح" • 27 سنة من الجودة والتميز</p>
+    <!-- Branches -->
+    <section class="branches">
+      <h3>فروعنا في القاهرة الكبرى</h3>
+      <div class="branch-grid">
+        <div class="branch-item"><strong>العجوزة (الرئيسي)</strong>66 أبو المحاسن الشاذلي خلف مسرح البالون</div>
+        <div class="branch-item"><strong>المعادي</strong>خدمة سريعة وتوصيل يومي</div>
+        <div class="branch-item"><strong>المهندسين</strong>تشكيلة كاملة من المخبوزات والحلويات</div>
+        <div class="branch-item"><strong>حدائق الأهرام</strong>تورت وجاتوهات طازجة يومياً</div>
+        <div class="branch-item"><strong>إمبابة</strong>مخبوزات وفينو طازج طوال اليوم</div>
+        <div class="branch-item"><strong>6 أكتوبر</strong>طلب وتجهيز المناسبات</div>
       </div>
-      <div class="flex items-center gap-3">
-        <a id="footerHotlineLink" href="tel:17548" class="inline-flex items-center gap-2 bg-white/10 hover:bg-primary transition px-4 py-2.5 rounded-2xl font-black">
-          <i class="fa-solid fa-phone-volume text-[#D4B08C]"></i>
-          <span id="footerHotlineText" dir="ltr">17548</span>
-        </a>
-        <a href="https://www.facebook.com/tiba.bakes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-primary transition px-4 py-2.5 rounded-2xl text-xs font-bold" dir="ltr">
-          <i class="fa-brands fa-facebook-f"></i>
-          <span>@tiba.bakes</span>
-        </a>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-5 border-t border-white/10 text-center text-xs text-white/60">
-      جميع الحقوق محفوظة لـ مخبوزات طيبة © <span id="footerYear">2026</span>
-    </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>طيبة من الفينو للجاتوه — جميع الحقوق محفوظة | الخط الساخن: 17548</p>
   </footer>
 
-  <!-- ==================== 7. SLIDE-OUT SHOPPING CART ==================== -->
-  <div id="cartBackdrop" onclick="closeCart()" class="backdrop-fade fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0"></div>
-  <aside id="cartDrawer" class="drawer-panel fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col translate-x-[-100%]">
-    <div class="p-5 bg-primary text-white flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <i class="fa-solid fa-bag-shopping text-xl"></i>
-        <div>
-          <h3 class="font-black text-lg leading-tight">سلة طلبات طيبة</h3>
-          <p class="text-[11px] text-white/80">الخط الساخن: <span id="cartHotlineText" dir="ltr">17548</span></p>
-        </div>
-      </div>
-      <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-    </div>
-
-    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[var(--bg-cream)]"></div>
-
-    <div class="p-4 bg-white border-t border-secondary/20 space-y-2.5 shadow-[0_-8px_20px_rgba(0,0,0,0.05)]">
-      <div class="flex items-center justify-between text-base font-black pb-2 border-b border-dashed border-secondary/30">
-        <span>الإجمالي:</span>
-        <span class="text-xl text-primary"><span id="cartTotal">0</span> ج.م</span>
-      </div>
-      <div>
-        <label class="block text-xs font-extrabold mb-1">اختر الفرع الأقرب:</label>
-        <select id="cartBranchSelect" class="w-full bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-xl py-2 px-3 text-xs sm:text-sm font-bold outline-none"></select>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <input id="custName" type="text" placeholder="الاسم" class="bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-xl py-2 px-3 text-xs sm:text-sm outline-none" />
-        <input id="custPhone" type="tel" placeholder="رقم الموبايل" class="bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-xl py-2 px-3 text-xs sm:text-sm outline-none" />
-      </div>
-      <input id="custAddress" type="text" placeholder="العنوان التفصيلي / ملاحظات الطلب" class="w-full bg-[var(--bg-cream)] border border-secondary/30 focus:border-primary rounded-xl py-2 px-3 text-xs sm:text-sm outline-none" />
-      <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]">
-        <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span>إرسال الطلب عبر واتساب</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ==================== 8. ADMIN CMS MODAL ==================== -->
-  <div id="adminBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-2 sm:p-4">
-    <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-      <div class="bg-primary text-white px-5 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
-            <i class="fa-solid fa-sliders text-lg"></i>
-          </div>
-          <div>
-            <h2 class="font-black text-lg leading-tight">لوحة تحكم موقع طيبة (CMS)</h2>
-            <p class="text-[11px] text-white/80">تعديل الألوان، الصور، الأقسام، الأصناف، الأزرار، الفروع، والربط السحابي</p>
-          </div>
-        </div>
-        <button onclick="closeAdmin()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
+  <!-- CMS Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>لوحة تحكم المنيو والصور (CMS)</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeAdmin()">✕ إغلاق</button>
       </div>
 
-      <div class="bg-[var(--bg-cream)] border-b border-secondary/20 px-4 pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="switchAdminTab('theme')" data-tab="theme" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-primary border border-b-0 border-secondary/20 whitespace-nowrap">
-          <i class="fa-solid fa-palette ml-1"></i> الثيم والألوان
-        </button>
-        <button onclick="switchAdminTab('menu')" data-tab="menu" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold text-[var(--text-dark)]/70 hover:text-primary whitespace-nowrap">
-          <i class="fa-solid fa-list-check ml-1"></i> الأقسام والأصناف
-        </button>
-        <button onclick="switchAdminTab('buttons')" data-tab="buttons" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold text-[var(--text-dark)]/70 hover:text-primary whitespace-nowrap">
-          <i class="fa-solid fa-computer-mouse ml-1"></i> الأزرار المخصصة
-        </button>
-        <button onclick="switchAdminTab('branches')" data-tab="branches" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold text-[var(--text-dark)]/70 hover:text-primary whitespace-nowrap">
-          <i class="fa-solid fa-store ml-1"></i> الفروع
-        </button>
-        <button onclick="switchAdminTab('sync')" data-tab="sync" class="admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold text-[var(--text-dark)]/70 hover:text-primary whitespace-nowrap">
-          <i class="fa-solid fa-cloud-arrow-up ml-1"></i> النسخ الاحتياطي و Firebase
-        </button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5 space-y-6">
-        <!-- TAB 1: THEME -->
-        <div id="tab-theme" class="admin-panel space-y-5">
-          <div>
-            <h3 class="font-black text-base mb-2">ثيمات جاهزة بضغطة واحدة</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button onclick="applyPresetTheme('#6B3FA0','#B88A5B','#FAF6F2')" class="p-3 rounded-2xl border border-secondary/30 hover:border-primary text-xs font-bold flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-[#6B3FA0]"></span>
-                <span class="w-5 h-5 rounded-full bg-[#B88A5B] -mr-3 border-2 border-white"></span>
-                طيبة الرسمي
-              </button>
-              <button onclick="applyPresetTheme('#3C281E','#C59B6D','#FBF7F2')" class="p-3 rounded-2xl border border-secondary/30 hover:border-primary text-xs font-bold flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-[#3C281E]"></span>
-                <span class="w-5 h-5 rounded-full bg-[#C59B6D] -mr-3 border-2 border-white"></span>
-                شيكولاتة وذهب
-              </button>
-              <button onclick="applyPresetTheme('#8B1E3F','#D4A373','#FCF7F8')" class="p-3 rounded-2xl border border-secondary/30 hover:border-primary text-xs font-bold flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-[#8B1E3F]"></span>
-                <span class="w-5 h-5 rounded-full bg-[#D4A373] -mr-3 border-2 border-white"></span>
-                توت وكراميل
-              </button>
-              <button onclick="applyPresetTheme('#1F5E5B','#C89D66','#F4FAF9')" class="p-3 rounded-2xl border border-secondary/30 hover:border-primary text-xs font-bold flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-[#1F5E5B]"></span>
-                <span class="w-5 h-5 rounded-full bg-[#C89D66] -mr-3 border-2 border-white"></span>
-                زمردي فاخر
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label class="block text-xs font-bold">
-              اللون الأساسي (Purple)
-              <input id="cfgPrimary" type="color" class="mt-1 w-full h-10 rounded-xl cursor-pointer border" />
-            </label>
-            <label class="block text-xs font-bold">
-              اللون الثانوي (Gold)
-              <input id="cfgSecondary" type="color" class="mt-1 w-full h-10 rounded-xl cursor-pointer border" />
-            </label>
-            <label class="block text-xs font-bold">
-              لون الخلفية (Cream)
-              <input id="cfgBg" type="color" class="mt-1 w-full h-10 rounded-xl cursor-pointer border" />
-            </label>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="block text-xs font-bold">
-              الشعار الرئيسي (Slogan)
-              <input id="cfgSlogan" type="text" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-            </label>
-            <label class="block text-xs font-bold">
-              الخط الساخن
-              <input id="cfgHotline" type="text" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-            </label>
-            <label class="block text-xs font-bold sm:col-span-2">
-              الوصف تحت الشعار (Hero Subtitle)
-              <textarea id="cfgSubtitle" rows="2" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-sm"></textarea>
-            </label>
-            <label class="block text-xs font-bold">
-              صورة الهيرو (رابط URL أو مسار images/hero.jpg)
-              <input id="cfgHeroImg" type="text" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-            </label>
-            <label class="block text-xs font-bold">
-              أو رفع صورة الهيرو من جهازك
-              <input id="cfgHeroUpload" type="file" accept="image/*" class="mt-1 w-full text-xs" onchange="handleImageUpload(event, 'hero')" />
-            </label>
-            <label class="block text-xs font-bold">
-              صورة اللوجو (اختياري - رابط URL)
-              <input id="cfgLogoImg" type="text" placeholder="اتركه فارغاً للشعار النصي" class="mt-1 w-full bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-            </label>
-            <label class="block text-xs font-bold">
-              أو رفع اللوجو من جهازك
-              <input id="cfgLogoUpload" type="file" accept="image/*" class="mt-1 w-full text-xs" onchange="handleImageUpload(event, 'logo')" />
-            </label>
-          </div>
-
-          <button onclick="saveThemeSettings()" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-xl text-sm font-extrabold shadow">
-            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ وتطبيق الثيم
-          </button>
+      <div class="modal-body">
+        <div class="admin-tabs">
+          <button class="btn btn-primary btn-sm" onclick="switchTab('tabItems', this)">الأصناف والصور</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('tabTheme', this)">الألوان والهيرو</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('tabBackup', this)">نسخة احتياطية JSON</button>
         </div>
 
-        <!-- TAB 2: CATEGORIES & ITEMS -->
-        <div id="tab-menu" class="admin-panel hidden space-y-6">
-          <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
-            <h3 class="font-black text-sm mb-3">إضافة قسم جديد</h3>
-            <div class="flex flex-wrap gap-2">
-              <input id="newCatName" type="text" placeholder="اسم القسم الجديد" class="flex-1 min-w-[200px] bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <button onclick="addCategory()" class="bg-secondary hover:bg-secondary-dark text-white px-5 py-2 rounded-xl text-sm font-extrabold">
-                <i class="fa-solid fa-plus ml-1"></i> إضافة قسم
-              </button>
+        <!-- Tab 1: Items & Direct Upload -->
+        <div id="tabItems" class="admin-section active">
+          <h4 style="margin-bottom:10px; color:var(--primary);">إضافة صنف جديد</h4>
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم الصنف</label>
+              <input type="text" id="newItemName" placeholder="مثال: ميل فاي فراولة" />
             </div>
-            <div id="adminCatList" class="flex flex-wrap gap-2 mt-3"></div>
+            <div class="field">
+              <label>القسم</label>
+              <input type="text" id="newItemCat" placeholder="مثال: جاتوه" list="catSuggestions" />
+              <datalist id="catSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label>السعر (جنيه)</label>
+              <input type="number" id="newItemPrice" placeholder="0" />
+            </div>
+            <div class="field">
+              <label>وصف مختصر</label>
+              <input type="text" id="newItemDesc" placeholder="تفاصيل الصنف" />
+            </div>
           </div>
 
-          <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
-            <h3 class="font-black text-sm mb-3">إضافة صنف جديد</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <select id="newItemCat" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm font-bold"></select>
-              <input id="newItemName" type="text" placeholder="اسم الصنف" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="newItemPrice" type="number" step="0.5" placeholder="السعر (أو سعر الوسط)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="newItemPriceLarge" type="number" step="0.5" placeholder="سعر الكبير (اختياري للبيتزا)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="newItemImg" type="text" placeholder="رابط الصورة (اختياري)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-              <input id="newItemUpload" type="file" accept="image/*" class="bg-white border border-secondary/30 rounded-xl px-2 py-1.5 text-xs" onchange="handleNewItemImgUpload(event)" />
-            </div>
-            <button onclick="addItem()" class="mt-3 bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-xl text-sm font-extrabold">
-              <i class="fa-solid fa-plus ml-1"></i> إضافة الصنف للمنيو
-            </button>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="font-black text-sm">الأصناف الحالية (<span id="adminItemsCount">0</span>)</h3>
-              <select id="adminFilterCat" onchange="renderAdminItems()" class="bg-[var(--bg-cream)] border border-secondary/30 rounded-xl px-3 py-1.5 text-xs font-bold"></select>
-            </div>
-            <div id="adminItemsList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-
-        <!-- TAB 3: CUSTOM BUTTONS -->
-        <div id="tab-buttons" class="admin-panel hidden space-y-5">
-          <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
-            <h3 class="font-black text-sm mb-3">إضافة زر مخصص جديد</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input id="btnLabel" type="text" placeholder="نص الزر" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="btnUrl" type="text" placeholder="الرابط (https://... أو #menu)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-              <select id="btnLocation" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm font-bold">
-                <option value="hero">في الهيرو (Hero)</option>
-                <option value="nav">في شريط التنقل (Navbar)</option>
-              </select>
-              <input id="btnColor" type="color" value="#6B3FA0" class="w-full h-10 rounded-xl cursor-pointer border bg-white" />
-            </div>
-            <button onclick="addCustomButton()" class="mt-3 bg-primary hover:bg-primary-dark text-white px-5 py-2 rounded-xl text-sm font-extrabold">
-              <i class="fa-solid fa-plus ml-1"></i> إضافة الزر
-            </button>
-          </div>
-          <div id="adminButtonsList" class="space-y-2"></div>
-        </div>
-
-        <!-- TAB 4: BRANCHES -->
-        <div id="tab-branches" class="admin-panel hidden space-y-5">
-          <div class="bg-[var(--bg-cream)] p-4 rounded-2xl border border-secondary/20">
-            <h3 class="font-black text-sm mb-3">إضافة فرع جديد</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="brName" type="text" placeholder="اسم الفرع" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="brPhone" type="text" placeholder="أرقام التليفون" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="brAddress" type="text" placeholder="العنوان بالكامل" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" />
-              <input id="brWhatsapp" type="text" placeholder="رقم الواتساب (مثال: 201019842636)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-sm" dir="ltr" />
-            </div>
-            <button onclick="addBranch()" class="mt-3 bg-primary hover:bg-primary-dark text-white px-5 py-2 rounded-xl text-sm font-extrabold">
-              <i class="fa-solid fa-plus ml-1"></i> إضافة الفرع
-            </button>
-          </div>
-          <div id="adminBranchesList" class="space-y-2"></div>
-        </div>
-
-        <!-- TAB 5: BACKUP & FIREBASE -->
-        <div id="tab-sync" class="admin-panel hidden space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button onclick="exportBackup()" class="bg-secondary hover:bg-secondary-dark text-white p-4 rounded-2xl font-extrabold text-sm flex flex-col items-center gap-2 shadow">
-              <i class="fa-solid fa-download text-2xl"></i>
-              <span>تصدير نسخة احتياطية JSON</span>
-            </button>
-            <label class="bg-primary hover:bg-primary-dark text-white p-4 rounded-2xl font-extrabold text-sm flex flex-col items-center gap-2 shadow cursor-pointer">
-              <i class="fa-solid fa-upload text-2xl"></i>
-              <span>استيراد نسخة احتياطية JSON</span>
-              <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+          <div class="upload-plus-box" style="margin-bottom:16px;">
+            <label class="upload-plus-btn" for="newItemImageFile">
+              <span class="plus-icon">+</span>
+              <span>رفع صورة من الجهاز</span>
             </label>
-            <button onclick="resetToDefaults()" class="bg-red-600 hover:bg-red-700 text-white p-4 rounded-2xl font-extrabold text-sm flex flex-col items-center gap-2 shadow">
-              <i class="fa-solid fa-rotate-left text-2xl"></i>
-              <span>استعادة الإعدادات الأصلية</span>
-            </button>
+            <input type="file" id="newItemImageFile" accept="image/*" style="display:none;" onchange="handleNewItemImage(event)" />
+            <img id="newItemPreview" class="preview-thumb" alt="معاينة" src="" style="display:none;" />
+            <button class="btn btn-primary" onclick="addNewItem()">حفظ الصنف في المنيو</button>
           </div>
 
-          <div class="bg-[var(--bg-cream)] p-5 rounded-2xl border border-secondary/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-black text-base text-primary">
-                <i class="fa-solid fa-fire text-amber-500 ml-1"></i>
-                الربط السحابي مع Firebase (اختياري للمزامنة الفورية)
-              </h3>
-              <span id="fbStatus" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-700">غير متصل</span>
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <h4 style="margin-bottom:10px; color:var(--primary);">الأصناف الحالية (اضغط + لتغيير صورة أي صنف مباشرة)</h4>
+          <div id="adminItemsList"></div>
+        </div>
+
+        <!-- Tab 2: Theme & Hero -->
+        <div id="tabTheme" class="admin-section">
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم الموقع</label>
+              <input type="text" id="cfgName" />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="fbApiKey" type="text" placeholder="API Key" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-              <input id="fbProjectId" type="text" placeholder="Project ID (e.g. albasil-6e122)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
-              <input id="fbDbUrl" type="text" placeholder="Database URL (https://...firebaseio.com)" class="bg-white border border-secondary/30 rounded-xl px-3 py-2 text-xs" dir="ltr" />
+            <div class="field">
+              <label>بادج الهيرو</label>
+              <input type="text" id="cfgBadge" />
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="saveFirebaseConfig()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-extrabold">حفظ إعدادات Firebase</button>
-              <button onclick="pushToFirebase()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold">
-                <i class="fa-solid fa-cloud-arrow-up ml-1"></i> رفع البيانات إلى Firebase
-              </button>
-              <button onclick="pullFromFirebase()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold">
-                <i class="fa-solid fa-cloud-arrow-down ml-1"></i> جلب البيانات من Firebase
-              </button>
+            <div class="field">
+              <label>عنوان الهيرو</label>
+              <input type="text" id="cfgHeroTitle" />
             </div>
+            <div class="field">
+              <label>اللون الأساسي</label>
+              <input type="color" id="cfgPrimary" />
+            </div>
+          </div>
+
+          <div class="upload-plus-box" style="margin-bottom:14px;">
+            <label class="upload-plus-btn" for="heroImageFile">
+              <span class="plus-icon">+</span>
+              <span>رفع صورة بانر الهيرو من الجهاز</span>
+            </label>
+            <input type="file" id="heroImageFile" accept="image/*" style="display:none;" onchange="handleHeroImage(event)" />
+            <img id="heroPreview" class="preview-thumb" alt="معاينة الهيرو" src="" />
+          </div>
+
+          <button class="btn btn-primary" onclick="saveThemeConfig()">حفظ إعدادات الشكل والهيرو</button>
+        </div>
+
+        <!-- Tab 3: JSON Backup -->
+        <div id="tabBackup" class="admin-section">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            يمكنك تحميل نسخة احتياطية كاملة (الأصناف والأسعار والصور) كملف JSON، أو استعادتها في أي وقت.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="exportJSON()">⬇️ تصدير نسخة JSON</button>
+            <label class="upload-plus-btn" for="importJsonFile">
+              <span class="plus-icon">+</span>
+              <span>استيراد ملف JSON</span>
+            </label>
+            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
+            <button class="btn btn-danger" onclick="resetDefaultData()">إعادة ضبط البيانات الافتراضية</button>
           </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#241634] text-white px-5 py-3 rounded-2xl shadow-2xl border border-secondary/40 items-center gap-2 text-sm font-bold toast-in">
-    <i class="fa-solid fa-circle-check text-green-400"></i>
-    <span id="toastMsg">تم الحفظ</span>
   </div>
 
   <script>
-    const STORAGE_KEY = 'tiba_bakery_cms_v3';
+    const STORAGE_KEY = 'tiba_bakery_cms_v1';
 
     const DEFAULT_DATA = {
-      settings: {
-        primary: '#6B3FA0',
-        secondary: '#B88A5B',
-        bg: '#FAF6F2',
-        slogan: '"طعم يفرح"',
-        subtitle: 'من الفينو للجاتوه — مخبوزات طازجة يومياً، حلويات شرقية وغربية، تورت ومناسبات، نواعم سمن بلدي، وبيتزا إيطالي بالتعاون مع علامتنا ريجوزا (Rigosa) في 6 فروع لخدمتكم.',
-        hotline: '17548',
-        heroImg: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80',
-        logoImg: ''
+      config: {
+        name: 'طيبة من الفينو للجاتوه',
+        badge: '27 سنة معاكم من الفينو للجاتوه',
+        heroTitle: 'أشهى المخبوزات والتورت والجاتوهات الطازجة يومياً',
+        primary: '#8b1e2d',
+        heroImage: ''
       },
-      firebase: { apiKey: '', projectId: '', dbUrl: '' },
-      customButtons: [],
-      branches: [
-        { id: 'b1', name: 'العجوزة (الفرع الرئيسي)', address: '66 أبو المحاسن الشاذلي خلف مسرح البالون', phones: '33037143 - 01112249139 - 01019842636', whatsapp: '201019842636' },
-        { id: 'b2', name: 'المعادي', address: '55 شارع المعراج العلوي خلف كارفور بجوار المدرسة الأمريكية', phones: '01004623737 - 01147589888', whatsapp: '201004623737' },
-        { id: 'b3', name: 'المهندسين', address: '13 عمر طوسون متفرع من أحمد عرابي', phones: '33028785 - 01142380701', whatsapp: '201142380701' },
-        { id: 'b4', name: 'حدائق الأهرام', address: '13 ك لمسة أمل - بوابة منقرع', phones: '01069956367 - 01142286660', whatsapp: '201069956367' },
-        { id: 'b5', name: 'إمبابة', address: '75 شارع القومية العربية', phones: '01026736716 - 0235444252', whatsapp: '201026736716' },
-        { id: 'b6', name: '6 أكتوبر', address: 'محطة A1 - الياسمين - الحي العاشر بجوار مول المرشدي', phones: '01062127185 - 01150185531', whatsapp: '201062127185' }
-      ],
-      categories: [
-        { id: 'western', name: 'حلويات غربي' },
-        { id: 'oriental', name: 'حلويات شرقي' },
-        { id: 'cake24', name: 'تورته مقاس 24' },
-        { id: 'cake26', name: 'تورته مقاس 26' },
-        { id: 'salison', name: 'ساليزون' },
-        { id: 'danish', name: 'الدنش' },
-        { id: 'bakery', name: 'مخبوزات' },
-        { id: 'butter', name: 'مخبوزات زبدة بلدي' },
-        { id: 'biscuits', name: 'البسكوت (سمن بلدي)' },
-        { id: 'kahk', name: 'الكعك (سمن بلدي)' },
-        { id: 'petitfour', name: 'بيتي فور وغريبة' },
-        { id: 'menen', name: 'منين (سمن بلدي)' },
-        { id: 'pizza', name: 'البيتزا الإيطالي' },
-        { id: 'dry', name: 'النواشف' },
-        { id: 'diet', name: 'نواشف ريجيم' }
-      ],
       items: [
-        { id: 1, cat: 'western', name: 'جاتوه أبيض', price: 25 },
-        { id: 2, cat: 'western', name: 'جاتوه شوكولاته', price: 25 },
-        { id: 3, cat: 'western', name: 'جاتوه فاكهه', price: 25 },
-        { id: 4, cat: 'western', name: 'جاتوه فادج', price: 30 },
-        { id: 5, cat: 'western', name: 'جاتوه بلاك فورست', price: 30 },
-        { id: 6, cat: 'western', name: 'سويسرول أبيض', price: 30 },
-        { id: 7, cat: 'western', name: 'سويسرول شوكولاته', price: 30 },
-        { id: 8, cat: 'western', name: 'ملفيه شوكولاته', price: 30 },
-        { id: 9, cat: 'western', name: 'ملفيه سكر', price: 30 },
-        { id: 10, cat: 'western', name: 'ملفيه مربى', price: 30 },
-        { id: 11, cat: 'western', name: 'ريد فيلفيت', price: 30 },
-        { id: 12, cat: 'western', name: 'شوكلت بول', price: 30 },
-        { id: 13, cat: 'western', name: 'جاتوه سواريه (كيلو)', price: 400 },
-        { id: 14, cat: 'western', name: 'ترافيل', price: 35 },
-        { id: 15, cat: 'western', name: 'كشري حلو', price: 50 },
-        { id: 16, cat: 'western', name: 'قشطوطه', price: 50 },
-        { id: 17, cat: 'western', name: 'مدلعه', price: 50 },
-        { id: 18, cat: 'oriental', name: 'بسبوسة سادة', price: 160 },
-        { id: 19, cat: 'oriental', name: 'بسبوسة بندق', price: 220 },
-        { id: 20, cat: 'oriental', name: 'بسيمة مكسرات', price: 200 },
-        { id: 21, cat: 'oriental', name: 'جلاش سادة', price: 160 },
-        { id: 22, cat: 'oriental', name: 'جلاش مكسرات', price: 200 },
-        { id: 23, cat: 'oriental', name: 'جلاش كريمة', price: 150 },
-        { id: 24, cat: 'oriental', name: 'بقلاوة كريمة', price: 180 },
-        { id: 25, cat: 'oriental', name: 'بقلاوة عين جمل', price: 350 },
-        { id: 26, cat: 'oriental', name: 'بقلاوة مكسرات', price: 350 },
-        { id: 27, cat: 'oriental', name: 'كنافة مكسرات لوكس', price: 600 },
-        { id: 28, cat: 'oriental', name: 'مشكل عادى', price: 200 },
-        { id: 29, cat: 'oriental', name: 'مشكل مكسرات', price: 350 },
-        { id: 30, cat: 'oriental', name: 'كنافة بورمة', price: 350 },
-        { id: 31, cat: 'oriental', name: 'كنافة كريمة', price: 160 },
-        { id: 32, cat: 'oriental', name: 'كنافة سيجار', price: 150 },
-        { id: 33, cat: 'oriental', name: 'كنافة سادة', price: 150 },
-        { id: 34, cat: 'oriental', name: 'كنافة مكسرات', price: 350 },
-        { id: 35, cat: 'oriental', name: 'كنافة أساور مكسرات', price: 250 },
-        { id: 36, cat: 'oriental', name: 'كنافة أساور نوتيلا', price: 250 },
-        { id: 37, cat: 'oriental', name: 'بلح الشام', price: 140 },
-        { id: 38, cat: 'oriental', name: 'زلابيا', price: 140 },
-        { id: 39, cat: 'oriental', name: 'صوابع زينب', price: 140 },
-        { id: 40, cat: 'oriental', name: 'رموش الست', price: 180 },
-        { id: 41, cat: 'cake24', name: 'تورته شوكولاته (24)', price: 350 },
-        { id: 42, cat: 'cake24', name: 'تورته فاكهه (24)', price: 400 },
-        { id: 43, cat: 'cake24', name: 'تورته نصف ونصف (24)', price: 350 },
-        { id: 44, cat: 'cake24', name: 'تورته فورسيزون (24)', price: 400 },
-        { id: 45, cat: 'cake24', name: 'تورته اوريو (24)', price: 350 },
-        { id: 46, cat: 'cake24', name: 'تورته لوتس (24)', price: 350 },
-        { id: 47, cat: 'cake24', name: 'تورته سنيكرز (24)', price: 400 },
-        { id: 48, cat: 'cake26', name: 'تورته شوكولاته (26)', price: 450 },
-        { id: 49, cat: 'cake26', name: 'تورته فاكهه (26)', price: 450 },
-        { id: 50, cat: 'cake26', name: 'تورته نصف ونصف (26)', price: 450 },
-        { id: 51, cat: 'cake26', name: 'تورته فورسيزون (26)', price: 450 },
-        { id: 52, cat: 'cake26', name: 'تورته اوريو (26)', price: 450 },
-        { id: 53, cat: 'cake26', name: 'تورته مسدسه (26)', price: 450 },
-        { id: 54, cat: 'cake26', name: 'تورته ورده (26)', price: 450 },
-        { id: 55, cat: 'cake26', name: 'تورته قلب (26)', price: 450 },
-        { id: 56, cat: 'cake26', name: 'تورته لوتس (26)', price: 450 },
-        { id: 57, cat: 'cake26', name: 'تورته سنيكرز (26)', price: 450 },
-        { id: 58, cat: 'salison', name: 'ساليزون مشكل', price: 400 },
-        { id: 59, cat: 'salison', name: 'بيتزا ساليزون', price: 400 },
-        { id: 60, cat: 'salison', name: 'قلاب ساندويتش', price: 400 },
-        { id: 61, cat: 'salison', name: 'مينى ساندويتش', price: 400 },
-        { id: 62, cat: 'danish', name: 'دنش كاستر سكر / مربى', price: 25 },
-        { id: 63, cat: 'danish', name: 'دنش تفاح / قرفة', price: 25 },
-        { id: 64, cat: 'danish', name: 'كيك ذره (بسيسه)', price: 110 },
-        { id: 65, cat: 'danish', name: 'دنش سواريه (كيلو)', price: 350 },
-        { id: 66, cat: 'danish', name: 'كب كيك', price: 12 },
-        { id: 67, cat: 'danish', name: 'إنجلش كيك فانيلا / شوكولاتة', price: 55 },
-        { id: 68, cat: 'bakery', name: 'فينو', price: 1.5 },
-        { id: 69, cat: 'bakery', name: 'فينو سمسم', price: 3 },
-        { id: 70, cat: 'bakery', name: 'كيس فينو ردة 4 قطع', price: 10 },
-        { id: 71, cat: 'bakery', name: 'كيس فينو وسط 4 قطع', price: 14 },
-        { id: 72, cat: 'bakery', name: 'كيس فرنساوى 3 قطع', price: 14 },
-        { id: 73, cat: 'bakery', name: 'كيس كايزر جامبو قطعتين', price: 14 },
-        { id: 74, cat: 'bakery', name: 'كيس كايزر عادى 4 قطع', price: 14 },
-        { id: 75, cat: 'bakery', name: 'كيس فينو سواريه 6 قطع', price: 12 },
-        { id: 76, cat: 'bakery', name: 'قرصه شمر', price: 7 },
-        { id: 77, cat: 'bakery', name: 'قرصه مبسوسه', price: 8 },
-        { id: 78, cat: 'bakery', name: 'شوريك سادة', price: 10 },
-        { id: 79, cat: 'bakery', name: 'شوريك بالزبيب', price: 12 },
-        { id: 80, cat: 'bakery', name: 'قطعة بوريك', price: 12 },
-        { id: 81, cat: 'bakery', name: 'فطيرة صغيرة', price: 12 },
-        { id: 82, cat: 'bakery', name: 'فطيرة وسط', price: 35 },
-        { id: 83, cat: 'bakery', name: 'فطيرة كبيرة (سمنة بلدى)', price: 80 },
-        { id: 84, cat: 'bakery', name: 'باتيه جبنة بيضاء', price: 14 },
-        { id: 85, cat: 'bakery', name: 'كرواسون سادة', price: 14 },
-        { id: 86, cat: 'bakery', name: 'ترسا عجوه', price: 14 },
-        { id: 87, cat: 'bakery', name: 'مينى بيتزا (كيلو)', price: 170 },
-        { id: 88, cat: 'bakery', name: 'قطعة بيتزا', price: 30 },
-        { id: 89, cat: 'butter', name: 'مينى باتيه', price: 200 },
-        { id: 90, cat: 'butter', name: 'مينى باتيه سوسيس', price: 220 },
-        { id: 91, cat: 'butter', name: 'مينى باتيه شيدر', price: 220 },
-        { id: 92, cat: 'butter', name: 'مينى كرواسون', price: 200 },
-        { id: 93, cat: 'butter', name: 'باتيه جبنة بيضاء (زبدة بلدي)', price: 25 },
-        { id: 94, cat: 'butter', name: 'باتيه جبنة رومي', price: 25 },
-        { id: 95, cat: 'butter', name: 'كرواسون سادة (زبدة بلدي)', price: 25 },
-        { id: 96, cat: 'butter', name: 'كرواسون شوكولاته', price: 30 },
-        { id: 97, cat: 'butter', name: 'كرواسون لحوم', price: 65 },
-        { id: 98, cat: 'butter', name: 'مينى كرواسون شوكولاته', price: 350 },
-        { id: 99, cat: 'butter', name: 'عجينه مل فاي', price: 200 },
-        { id: 100, cat: 'biscuits', name: 'نشادر', price: 230 },
-        { id: 101, cat: 'biscuits', name: 'نشادر مدور (نواعم)', price: 230 },
-        { id: 102, cat: 'biscuits', name: 'برتقال', price: 230 },
-        { id: 103, cat: 'biscuits', name: 'برتقال مدور', price: 230 },
-        { id: 104, cat: 'biscuits', name: 'فانيليا', price: 230 },
-        { id: 105, cat: 'biscuits', name: 'قرفة', price: 230 },
-        { id: 106, cat: 'biscuits', name: 'جوز هند', price: 230 },
-        { id: 107, cat: 'biscuits', name: 'ينسون', price: 230 },
-        { id: 108, cat: 'biscuits', name: 'شوكولاته', price: 230 },
-        { id: 109, cat: 'biscuits', name: 'كوكيز فانيليا', price: 250 },
-        { id: 110, cat: 'biscuits', name: 'كوكيز شوكولاته', price: 250 },
-        { id: 111, cat: 'kahk', name: 'كعك سادة', price: 280 },
-        { id: 112, cat: 'kahk', name: 'كعك عجوة', price: 280 },
-        { id: 113, cat: 'kahk', name: 'كعك عجمية', price: 290 },
-        { id: 114, cat: 'kahk', name: 'كعك ملبن', price: 280 },
-        { id: 115, cat: 'kahk', name: 'كعك عين جمل', price: 400 },
-        { id: 116, cat: 'kahk', name: 'كعك مكسرات', price: 350 },
-        { id: 117, cat: 'petitfour', name: 'بيتي فور ممتاز', price: 300 },
-        { id: 118, cat: 'petitfour', name: 'بيتي فور لوكس', price: 350 },
-        { id: 119, cat: 'petitfour', name: 'سابليه', price: 400 },
-        { id: 120, cat: 'petitfour', name: 'سابليه عين جمل', price: 400 },
-        { id: 121, cat: 'petitfour', name: 'غريبة سادة', price: 300 },
-        { id: 122, cat: 'petitfour', name: 'غريبة لوز', price: 350 },
-        { id: 123, cat: 'menen', name: 'منين سادة', price: 200 },
-        { id: 124, cat: 'menen', name: 'منين ينسون', price: 200 },
-        { id: 125, cat: 'menen', name: 'منين ملبن', price: 200 },
-        { id: 126, cat: 'menen', name: 'كعب غزال عجوة', price: 200 },
-        { id: 127, cat: 'menen', name: 'عجوة مثلثات', price: 200 },
-        { id: 128, cat: 'menen', name: 'معمول سادة', price: 200 },
-        { id: 129, cat: 'menen', name: 'معمول عجوة', price: 200 },
-        { id: 130, cat: 'menen', name: 'عجوة طويل', price: 200 },
-        { id: 131, cat: 'menen', name: 'بوريك جبنة', price: 200 },
-        { id: 132, cat: 'menen', name: 'بوريك زيتون', price: 200 },
-        { id: 133, cat: 'pizza', name: 'بيتزا تشيكن', price: 120, priceLarge: 155 },
-        { id: 134, cat: 'pizza', name: 'بيتزا تشيكن باربيكيو', price: 125, priceLarge: 160 },
-        { id: 135, cat: 'pizza', name: 'بيتزا تشيكن رانش', price: 125, priceLarge: 160 },
-        { id: 136, cat: 'pizza', name: 'بيتزا بافلو تشيكن', price: 125, priceLarge: 160 },
-        { id: 137, cat: 'pizza', name: 'بيتزا بيبروني', price: 115, priceLarge: 160 },
-        { id: 138, cat: 'pizza', name: 'بيتزا بسطرمة', price: 130, priceLarge: 170 },
-        { id: 139, cat: 'pizza', name: 'بيتزا تشيز لافرز', price: 120, priceLarge: 150 },
-        { id: 140, cat: 'pizza', name: 'بيتزا خضروات', price: 110, priceLarge: 140 },
-        { id: 141, cat: 'pizza', name: 'بيتزا سلامي', price: 115, priceLarge: 160 },
-        { id: 142, cat: 'pizza', name: 'بيتزا سوبريم', price: 120, priceLarge: 160 },
-        { id: 143, cat: 'pizza', name: 'بيتزا سوسيس', price: 115, priceLarge: 150 },
-        { id: 144, cat: 'pizza', name: 'بيتزا سجق', price: 115, priceLarge: 150 },
-        { id: 145, cat: 'pizza', name: 'بيتزا مارجريتا', price: 110, priceLarge: 140 },
-        { id: 146, cat: 'pizza', name: 'بيتزا مكس لحوم', price: 120, priceLarge: 160 },
-        { id: 147, cat: 'pizza', name: 'بيتزا مشروم', price: 115, priceLarge: 150 },
-        { id: 148, cat: 'pizza', name: 'بيتزا تونة', price: 150, priceLarge: 185 },
-        { id: 149, cat: 'dry', name: 'باتون ساليه', price: 140 },
-        { id: 150, cat: 'dry', name: 'كرسينا سمسم', price: 130 },
-        { id: 151, cat: 'dry', name: 'كرسينا سادة', price: 130 },
-        { id: 152, cat: 'dry', name: 'كرسينا حبة البركة', price: 130 },
-        { id: 153, cat: 'dry', name: 'محلب', price: 130 },
-        { id: 154, cat: 'dry', name: 'توست أصفر', price: 130 },
-        { id: 155, cat: 'dry', name: 'توست أبيض', price: 130 },
-        { id: 156, cat: 'dry', name: 'فايش صعيدى', price: 140 },
-        { id: 157, cat: 'dry', name: 'شرائح جبنة رومي', price: 140 },
-        { id: 158, cat: 'dry', name: 'شرائح حبة البركة', price: 140 },
-        { id: 159, cat: 'dry', name: 'عين يمامه شامي', price: 140 },
-        { id: 160, cat: 'dry', name: 'حرف S', price: 140 },
-        { id: 161, cat: 'dry', name: 'برزيانة', price: 140 },
-        { id: 162, cat: 'dry', name: 'شامي سادة', price: 140 },
-        { id: 163, cat: 'dry', name: 'شامي سمسم', price: 140 },
-        { id: 164, cat: 'dry', name: 'كعك شامي', price: 140 },
-        { id: 165, cat: 'diet', name: 'كرسينا سن', price: 130 },
-        { id: 166, cat: 'diet', name: 'توست سن', price: 130 },
-        { id: 167, cat: 'diet', name: 'توست براون', price: 130 },
-        { id: 168, cat: 'diet', name: 'شرائح سن', price: 140 },
-        { id: 169, cat: 'diet', name: 'عين يمامه سن كمون', price: 140 },
-        { id: 170, cat: 'diet', name: 'عيش سن طري 3 قطع', price: 12 },
-        { id: 171, cat: 'diet', name: 'عيش سن ناشف (كيلو)', price: 90 }
+        { id: 1, name: 'ميل فاي كلاسيك', cat: 'جاتوه', price: 35, desc: 'طبقات هشة مقرمشة محشوة بكريمة الفانيليا الغنية', image: 'images/mille-feuille.jpg' },
+        { id: 2, name: 'تورتة شوكولاتة فاخرة', cat: 'تورت', price: 450, desc: 'إسفنج شوكولاتة مع جناش طبيعي وتزيين فاخر', image: '' },
+        { id: 3, name: 'كيس فينو طازج', cat: 'مخبوزات', price: 20, desc: 'فينو طري وطازج يخرج من الفرن يومياً', image: '' },
+        { id: 4, name: 'ميني باتيه بالجبنة', cat: 'سواريه', price: 180, desc: 'عجينة مورقة بحشوة جبنة ممتازة للضيافة والمناسبات', image: '' }
       ]
     };
 
-    const CAT_ICONS = {
-      western: 'fa-cake-slice', oriental: 'fa-star-and-crescent', cake24: 'fa-cake-candles',
-      cake26: 'fa-birthday-cake', salison: 'fa-bread-slice', danish: 'fa-cookie',
-      bakery: 'fa-wheat-awn', butter: 'fa-cheese', biscuits: 'fa-cookie-bite',
-      kahk: 'fa-circle-dot', petitfour: 'fa-gem', menen: 'fa-plate-wheat',
-      pizza: 'fa-pizza-slice', dry: 'fa-baguette', diet: 'fa-leaf'
-    };
+    let state = loadState();
+    let activeCat = 'الكل';
+    let pendingNewImage = '';
 
-    let appData = loadData();
-    let activeCat = 'all';
-    let searchText = '';
-    let cart = [];
-    let pendingNewItemImg = '';
-
-    function loadData() {
+    function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      applyAllUI();
-    }
-
-    function escapeAttr(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function applyAllUI() {
-      const s = appData.settings;
-      document.documentElement.style.setProperty('--primary', s.primary);
-      document.documentElement.style.setProperty('--secondary', s.secondary);
-      document.documentElement.style.setProperty('--bg-cream', s.bg);
-
-      document.getElementById('heroTitle').textContent = s.slogan;
-      document.getElementById('heroSubtitle').textContent = s.subtitle;
-      document.getElementById('heroImg').src = s.heroImg || DEFAULT_DATA.settings.heroImg;
-
-      ['topHotlineText', 'heroHotlineText', 'footerHotlineText', 'cartHotlineText'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = s.hotline;
-      });
-      ['topHotlineLink', 'heroHotlineBtn', 'footerHotlineLink'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.href = `tel:${s.hotline}`;
-      });
-
-      const logoImg = document.getElementById('navLogoImg');
-      const logoText = document.getElementById('navLogoText');
-      if (s.logoImg) {
-        logoImg.src = s.logoImg;
-        logoImg.classList.remove('hidden');
-        logoText.classList.add('hidden');
-      } else {
-        logoImg.classList.add('hidden');
-        logoText.classList.remove('hidden');
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
       }
-
-      document.getElementById('heroTotalItemsText').textContent = `${appData.categories.length} قسماً و ${appData.items.length} صنفاً`;
-      document.getElementById('navBranchCount').textContent = appData.branches.length;
-      document.getElementById('branchesSectionBadge').textContent = `${appData.branches.length} فروع رسمية في خدمتكم`;
-
-      renderCustomButtons();
-      renderCategoryPills();
-      renderProducts();
-      renderBranches();
-      renderCartBranchSelect();
     }
 
-    function renderCustomButtons() {
-      const navBox = document.getElementById('customNavButtons');
-      const heroBox = document.getElementById('customHeroButtons');
-      navBox.innerHTML = '';
-      heroBox.innerHTML = '';
-      (appData.customButtons || []).forEach(btn => {
-        const a = document.createElement('a');
-        a.href = btn.url || '#';
-        a.textContent = btn.label;
-        if (btn.location === 'nav') {
-          a.className = 'px-3 py-1.5 rounded-xl text-white text-xs font-extrabold transition hover:opacity-90';
-          a.style.backgroundColor = btn.color || 'var(--primary)';
-          navBox.appendChild(a);
-        } else {
-          a.className = 'inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-2xl font-extrabold text-sm shadow-lg transition hover:-translate-y-0.5';
-          a.style.backgroundColor = btn.color || 'var(--primary)';
-          heroBox.appendChild(a);
-        }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        alert('مساحة المتصفح ممتلئة! يرجى استخدام صور أصغر أو تصدير نسخة JSON.');
+      }
+    }
+
+    // Compress image to DataURL before storing
+    function compressImage(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
     }
 
-    function renderCategoryPills() {
-      const box = document.getElementById('categoryPills');
-      const allBtn = `<button onclick="setCat('all')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${activeCat === 'all' ? 'bg-primary text-white shadow' : 'bg-white border border-secondary/30 hover:border-primary'}">الكل (${appData.items.length})</button>`;
-      const catBtns = appData.categories.map(c => {
-        const count = appData.items.filter(i => i.cat === c.id).length;
-        const isActive = activeCat === c.id;
-        return `<button onclick="setCat('${c.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${isActive ? 'bg-primary text-white shadow' : 'bg-white border border-secondary/30 hover:border-primary'}">${c.name} (${count})</button>`;
-      }).join('');
-      box.innerHTML = allBtn + catBtns;
+    const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+        <rect width="400" height="280" fill="#efe6dd"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#8b1e2d" font-family="Cairo, Arial" font-size="22" font-weight="bold">طيبة من الفينو للجاتوه</text>
+      </svg>`
+    );
+
+    function applyConfig() {
+      const c = state.config;
+      document.documentElement.style.setProperty('--primary', c.primary || '#8b1e2d');
+      document.getElementById('siteName').textContent = c.name;
+      document.getElementById('heroBadge').textContent = c.badge;
+      document.getElementById('heroTitle').textContent = c.heroTitle;
+      const heroBg = document.getElementById('heroBg');
+      if (c.heroImage) {
+        heroBg.src = c.heroImage;
+        heroBg.style.display = 'block';
+      } else {
+        heroBg.style.display = 'none';
+      }
     }
 
-    function setCat(catId) {
-      activeCat = catId;
-      renderCategoryPills();
-      renderProducts();
+    function getCategories() {
+      return ['الكل', ...new Set(state.items.map(i => i.cat).filter(Boolean))];
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const empty = document.getElementById('emptyState');
-      const catMap = Object.fromEntries(appData.categories.map(c => [c.id, c.name]));
+    function renderCategories() {
+      const wrap = document.getElementById('catFilters');
+      const dl = document.getElementById('catSuggestions');
+      const cats = getCategories();
+      wrap.innerHTML = cats.map(cat => `
+        <button class="cat-btn ${activeCat === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join('');
+      dl.innerHTML = cats.filter(c => c !== 'الكل').map(c => `<option value="${c}">`).join('');
+    }
 
-      const filtered = appData.items.filter(item => {
-        const matchCat = activeCat === 'all' || item.cat === activeCat;
-        const q = searchText.toLowerCase();
-        const matchQ = !q || item.name.toLowerCase().includes(q) || (catMap[item.cat] || '').toLowerCase().includes(q);
+    function setCategory(cat) {
+      activeCat = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('menuGrid');
+      const filtered = state.items.filter(item => {
+        const matchCat = activeCat === 'الكل' || item.cat === activeCat;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px;">لا توجد أصناف مطابقة.</p>`;
         return;
       }
 
-      empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(item => {
-        const icon = CAT_ICONS[item.cat] || 'fa-utensils';
-        const catLabel = escapeAttr(catMap[item.cat] || '');
-        const fallbackHtml = `<div class="w-full h-12 rounded-xl bg-primary-soft text-primary flex items-center justify-between px-3 mb-3"><span class="text-[11px] font-extrabold">${catLabel}</span><i class="fa-solid ${icon} text-secondary"></i></div>`;
-
-        const imgBlock = item.img
-          ? `<img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.name)}" class="w-full h-36 object-cover rounded-2xl mb-3" onerror="this.outerHTML=${JSON.stringify(fallbackHtml)}" />`
-          : fallbackHtml;
-
-        const actionButtons = item.priceLarge
-          ? `<div class="grid grid-cols-2 gap-2 mt-auto pt-3 border-t border-secondary/15">
-               <button onclick="addToCart(${item.id}, 'وسط', ${item.price})" class="bg-secondary-soft hover:bg-secondary text-secondary-dark hover:text-white border border-secondary/30 py-2 rounded-xl text-xs font-extrabold transition">وسط: ${item.price} ج</button>
-               <button onclick="addToCart(${item.id}, 'كبير', ${item.priceLarge})" class="bg-primary-soft hover:bg-primary text-primary hover:text-white border border-primary/30 py-2 rounded-xl text-xs font-extrabold transition">كبير: ${item.priceLarge} ج</button>
-             </div>`
-          : `<div class="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-secondary/15">
-               <div><span class="text-xl font-black text-secondary-dark">${item.price}</span> <span class="text-xs font-bold opacity-70">ج.م</span></div>
-               <button onclick="addToCart(${item.id}, '', ${item.price})" class="inline-flex items-center gap-1.5 bg-secondary-soft hover:bg-secondary text-secondary-dark hover:text-white border border-secondary/40 px-3.5 py-2 rounded-xl text-xs font-extrabold transition active:scale-95">
-                 <i class="fa-solid fa-cart-plus"></i> أضف
-               </button>
-             </div>`;
-
-        return `
-          <article class="product-card bg-white custom-radius p-4 border border-secondary/20 shadow-sm flex flex-col">
-            ${imgBlock}
-            <h3 class="font-black text-sm sm:text-base leading-snug mb-2">${escapeAttr(item.name)}</h3>
-            ${actionButtons}
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderBranches() {
-      const grid = document.getElementById('branchesGrid');
-      grid.innerHTML = appData.branches.map(b => `
-        <div class="bg-[var(--bg-cream)] custom-radius p-5 border border-secondary/25 shadow-sm flex flex-col">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-11 h-11 rounded-2xl bg-primary-soft text-primary flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-store"></i>
-            </div>
-            <div>
-              <h3 class="font-black text-base">${escapeAttr(b.name)}</h3>
-              <span class="text-[11px] font-bold text-secondary-dark">الخط الساخن: ${escapeAttr(appData.settings.hotline)}</span>
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${item.image || FALLBACK_IMG}" alt="${item.name}" onerror="this.src='${FALLBACK_IMG}'" />
+            <span class="card-cat-tag">${item.cat || 'عام'}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${item.name}</h3>
+            <p class="card-desc">${item.desc || ''}</p>
+            <div class="card-footer">
+              <span class="price">${item.price} ج.م</span>
+              <a class="btn btn-primary btn-sm" target="_blank" href="https://wa.me/201020390989?text=${encodeURIComponent('مرحباً، أرغب في طلب: ' + item.name)}">اطلب واتساب</a>
             </div>
           </div>
-          <p class="text-xs sm:text-sm opacity-80 leading-relaxed mb-3 flex-1">
-            <i class="fa-solid fa-location-dot text-primary ml-1"></i>${escapeAttr(b.address)}
-          </p>
-          <div class="bg-white p-2.5 rounded-xl text-xs font-bold mb-3 border border-secondary/15" dir="ltr">
-            <i class="fa-solid fa-phone text-secondary mr-1"></i> ${escapeAttr(b.phones)}
-          </div>
-          <div class="flex gap-2">
-            <a href="tel:${(b.phones.split('-')[0] || appData.settings.hotline).trim()}" class="flex-1 text-center bg-secondary hover:bg-secondary-dark text-white py-2 rounded-xl text-xs font-extrabold transition">
-              <i class="fa-solid fa-phone ml-1"></i> اتصال
-            </a>
-            <a href="https://wa.me/${b.whatsapp}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-green-600 hover:bg-green-700 text-white py-2 rounded-xl text-xs font-extrabold transition">
-              <i class="fa-brands fa-whatsapp ml-1"></i> واتساب
-            </a>
-          </div>
-        </div>
+        </article>
       `).join('');
     }
 
-    function renderCartBranchSelect() {
-      const sel = document.getElementById('cartBranchSelect');
-      sel.innerHTML = appData.branches.map(b => `<option value="${b.id}">${escapeAttr(b.name)}</option>`).join('');
-    }
-
-    ['searchInput', 'mobileSearchInput'].forEach(id => {
-      document.getElementById(id).addEventListener('input', e => {
-        searchText = e.target.value.trim();
-        renderProducts();
-      });
-    });
-
-    function resetSearch() {
-      searchText = '';
-      document.getElementById('searchInput').value = '';
-      document.getElementById('mobileSearchInput').value = '';
-      setCat('all');
-    }
-
-    function addToCart(id, size, price) {
-      const item = appData.items.find(i => i.id === id);
-      if (!item) return;
-      const key = size ? `${id}-${size}` : `${id}`;
-      const existing = cart.find(c => c.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, name: size ? `${item.name} (${size})` : item.name, price, qty: 1 });
-      updateCartUI();
-      showToast(`تمت إضافة "${item.name}" للسلة`);
-    }
-
-    function changeQty(key, delta) {
-      const item = cart.find(c => c.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('cartCount').textContent = totalItems;
-      document.getElementById('cartTotal').textContent = total.toLocaleString('ar-EG');
-
-      const box = document.getElementById('cartItems');
-      if (cart.length === 0) {
-        box.innerHTML = `<div class="text-center py-12 opacity-60 font-bold text-sm"><i class="fa-solid fa-basket-shopping text-3xl mb-2 block text-primary"></i>السلة فارغة حالياً</div>`;
-        return;
-      }
-      box.innerHTML = cart.map(c => `
-        <div class="bg-white p-3 rounded-2xl border border-secondary/20 flex items-center justify-between gap-2 shadow-sm">
-          <div class="min-w-0 flex-1">
-            <div class="font-extrabold text-sm truncate">${escapeAttr(c.name)}</div>
-            <div class="text-xs font-bold text-secondary-dark">${c.price} ج × ${c.qty} = <span class="text-primary">${c.price * c.qty} ج</span></div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="changeQty('${c.key}', 1)" class="w-7 h-7 rounded-lg bg-primary-soft text-primary font-black">+</button>
-            <span class="w-5 text-center font-black text-sm">${c.qty}</span>
-            <button onclick="changeQty('${c.key}', -1)" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 font-black">-</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openCart() {
-      const bg = document.getElementById('cartBackdrop');
-      const dr = document.getElementById('cartDrawer');
-      bg.classList.remove('hidden');
-      setTimeout(() => { bg.classList.remove('opacity-0'); dr.classList.remove('translate-x-[-100%]'); }, 10);
-    }
-
-    function closeCart() {
-      const bg = document.getElementById('cartBackdrop');
-      const dr = document.getElementById('cartDrawer');
-      bg.classList.add('opacity-0');
-      dr.classList.add('translate-x-[-100%]');
-      setTimeout(() => bg.classList.add('hidden'), 280);
-    }
-
-    function checkoutWhatsApp() {
-      if (cart.length === 0) return showToast('أضف صنفاً واحداً على الأقل أولاً');
-      const bId = document.getElementById('cartBranchSelect').value;
-      const branch = appData.branches.find(b => b.id === bId) || appData.branches[0];
-      const name = document.getElementById('custName').value.trim() || 'غير محدد';
-      const phone = document.getElementById('custPhone').value.trim() || 'غير محدد';
-      const addr = document.getElementById('custAddress').value.trim() || 'استلام من الفرع';
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-
-      let msg = `طلب جديد من موقع مخبوزات طيبة 🥐🎂\n\n`;
-      cart.forEach((i, idx) => { msg += `${idx + 1}. ${i.name} × ${i.qty} = ${i.price * i.qty} ج.م\n`; });
-      msg += `\nالإجمالي: ${total} ج.م\nالفرع: ${branch.name}\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان/ملاحظات: ${addr}`;
-
-      window.open(`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-    }
-
+    /* Admin Modal Controls */
     function openAdmin() {
-      const modal = document.getElementById('adminBackdrop');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      populateAdminFields();
+      document.getElementById('adminModal').classList.add('open');
+      fillThemeForm();
+      renderAdminItems();
     }
 
     function closeAdmin() {
-      const modal = document.getElementById('adminBackdrop');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('adminModal').classList.remove('open');
     }
 
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.admin-tab').forEach(btn => {
-        if (btn.dataset.tab === tab) {
-          btn.className = 'admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-primary border border-b-0 border-secondary/20 whitespace-nowrap';
-        } else {
-          btn.className = 'admin-tab px-4 py-2 rounded-t-xl text-xs sm:text-sm font-extrabold text-[var(--text-dark)]/70 hover:text-primary whitespace-nowrap';
-        }
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.admin-tabs .btn').forEach(b => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline');
       });
+      btn.classList.remove('btn-outline');
+      btn.classList.add('btn-primary');
     }
 
-    function populateAdminFields() {
-      const s = appData.settings;
-      document.getElementById('cfgPrimary').value = s.primary;
-      document.getElementById('cfgSecondary').value = s.secondary;
-      document.getElementById('cfgBg').value = s.bg;
-      document.getElementById('cfgSlogan').value = s.slogan;
-      document.getElementById('cfgHotline').value = s.hotline;
-      document.getElementById('cfgSubtitle').value = s.subtitle;
-      document.getElementById('cfgHeroImg').value = s.heroImg || '';
-      document.getElementById('cfgLogoImg').value = s.logoImg || '';
-
-      document.getElementById('fbApiKey').value = appData.firebase?.apiKey || '';
-      document.getElementById('fbProjectId').value = appData.firebase?.projectId || '';
-      document.getElementById('fbDbUrl').value = appData.firebase?.dbUrl || '';
-      updateFirebaseStatus();
-
-      renderAdminCategories();
-      renderAdminItems();
-      renderAdminButtons();
-      renderAdminBranches();
-    }
-
-    function applyPresetTheme(p, s, bg) {
-      document.getElementById('cfgPrimary').value = p;
-      document.getElementById('cfgSecondary').value = s;
-      document.getElementById('cfgBg').value = bg;
-      saveThemeSettings();
-    }
-
-    function saveThemeSettings() {
-      appData.settings.primary = document.getElementById('cfgPrimary').value;
-      appData.settings.secondary = document.getElementById('cfgSecondary').value;
-      appData.settings.bg = document.getElementById('cfgBg').value;
-      appData.settings.slogan = document.getElementById('cfgSlogan').value.trim() || '"طعم يفرح"';
-      appData.settings.hotline = document.getElementById('cfgHotline').value.trim() || '17548';
-      appData.settings.subtitle = document.getElementById('cfgSubtitle').value.trim();
-      appData.settings.heroImg = document.getElementById('cfgHeroImg').value.trim();
-      appData.settings.logoImg = document.getElementById('cfgLogoImg').value.trim();
-      saveData();
-      showToast('تم حفظ وتطبيق إعدادات الثيم بنجاح');
-    }
-
-    function handleImageUpload(event, target) {
-      const file = event.target.files[0];
+    async function handleNewItemImage(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        if (target === 'hero') document.getElementById('cfgHeroImg').value = e.target.result;
-        if (target === 'logo') document.getElementById('cfgLogoImg').value = e.target.result;
-        showToast('تم تحميل الصورة، اضغط حفظ وتطبيق الثيم');
-      };
-      reader.readAsDataURL(file);
+      pendingNewImage = await compressImage(file);
+      const preview = document.getElementById('newItemPreview');
+      preview.src = pendingNewImage;
+      preview.style.display = 'block';
     }
 
-    function handleNewItemImgUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        pendingNewItemImg = e.target.result;
-        showToast('تم إرفاق صورة الصنف الجديد');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderAdminCategories() {
-      const list = document.getElementById('adminCatList');
-      list.innerHTML = appData.categories.map(c => `
-        <span class="inline-flex items-center gap-1.5 bg-white border border-secondary/30 px-3 py-1 rounded-full text-xs font-bold">
-          ${escapeAttr(c.name)}
-          <button onclick="deleteCategory('${c.id}')" class="text-red-500 hover:text-red-700"><i class="fa-solid fa-xmark"></i></button>
-        </span>
-      `).join('');
-
-      const newSel = document.getElementById('newItemCat');
-      const filterSel = document.getElementById('adminFilterCat');
-      const prevFilter = filterSel.value || 'all';
-      newSel.innerHTML = appData.categories.map(c => `<option value="${c.id}">${escapeAttr(c.name)}</option>`).join('');
-      filterSel.innerHTML = `<option value="all">كل الأقسام</option>` + appData.categories.map(c => `<option value="${c.id}">${escapeAttr(c.name)}</option>`).join('');
-      filterSel.value = prevFilter;
-    }
-
-    function addCategory() {
-      const name = document.getElementById('newCatName').value.trim();
-      if (!name) return;
-      appData.categories.push({ id: 'cat_' + Date.now(), name });
-      document.getElementById('newCatName').value = '';
-      saveData();
-      renderAdminCategories();
-      showToast('تم إضافة القسم الجديد');
-    }
-
-    function deleteCategory(id) {
-      appData.categories = appData.categories.filter(c => c.id !== id);
-      appData.items = appData.items.filter(i => i.cat !== id);
-      saveData();
-      renderAdminCategories();
-      renderAdminItems();
-      showToast('تم حذف القسم');
-    }
-
-    function addItem() {
-      const cat = document.getElementById('newItemCat').value;
+    function addNewItem() {
       const name = document.getElementById('newItemName').value.trim();
-      const price = parseFloat(document.getElementById('newItemPrice').value);
-      const priceLarge = parseFloat(document.getElementById('newItemPriceLarge').value) || null;
-      const img = document.getElementById('newItemImg').value.trim() || pendingNewItemImg;
-      if (!name || isNaN(price)) return showToast('أدخل اسم الصنف وسعره');
+      const cat = document.getElementById('newItemCat').value.trim() || 'عام';
+      const price = Number(document.getElementById('newItemPrice').value) || 0;
+      const desc = document.getElementById('newItemDesc').value.trim();
 
-      appData.items.unshift({ id: Date.now(), cat, name, price, priceLarge, img });
+      if (!name) {
+        alert('اكتب اسم الصنف أولاً');
+        return;
+      }
+
+      state.items.unshift({
+        id: Date.now(),
+        name,
+        cat,
+        price,
+        desc,
+        image: pendingNewImage
+      });
+
+      saveState();
+      renderCategories();
+      renderMenu();
+      renderAdminItems();
+
       document.getElementById('newItemName').value = '';
       document.getElementById('newItemPrice').value = '';
-      document.getElementById('newItemPriceLarge').value = '';
-      document.getElementById('newItemImg').value = '';
-      pendingNewItemImg = '';
-      saveData();
-      renderAdminItems();
-      showToast('تمت إضافة الصنف للمنيو');
+      document.getElementById('newItemDesc').value = '';
+      document.getElementById('newItemImageFile').value = '';
+      document.getElementById('newItemPreview').style.display = 'none';
+      pendingNewImage = '';
     }
 
     function renderAdminItems() {
-      const filterCat = document.getElementById('adminFilterCat').value || 'all';
-      const items = filterCat === 'all' ? appData.items : appData.items.filter(i => i.cat === filterCat);
-      document.getElementById('adminItemsCount').textContent = items.length;
-      const box = document.getElementById('adminItemsList');
-      box.innerHTML = items.map(i => `
-        <div class="bg-white p-2.5 rounded-xl border border-secondary/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 flex-1 min-w-[160px]">
-            ${i.img
-              ? `<img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-secondary/20" onerror="this.outerHTML='<span class=\\'w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0\\'><i class=\\'fa-solid fa-image\\'></i></span>'" />`
-              : `<span class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0"><i class="fa-solid fa-image"></i></span>`}
-            <span class="font-bold">${escapeAttr(i.name)}</span>
+      const list = document.getElementById('adminItemsList');
+      list.innerHTML = state.items.map(item => `
+        <div class="admin-item-row">
+          <img src="${item.image || FALLBACK_IMG}" alt="${item.name}" onerror="this.src='${FALLBACK_IMG}'" />
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${item.cat}</div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <input type="text" value="${escapeAttr(i.img || '')}" placeholder="images/item.jpg أو رابط" onchange="updateItemImg(${i.id}, this.value)" class="w-36 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 text-[11px]" dir="ltr" />
-            <button type="button" onclick="triggerItemImgUpload(${i.id})" class="bg-primary-soft hover:bg-primary text-primary hover:text-white px-2.5 py-1 rounded-lg font-bold transition" title="رفع صورة من الجهاز">
-              <i class="fa-solid fa-upload ml-1"></i>رفع
-            </button>
-            <input id="itemImgFile-${i.id}" type="file" accept="image/*" class="hidden" onchange="uploadItemImg(${i.id}, event)" />
-            <input type="number" step="0.5" value="${i.price}" onchange="updateItemPrice(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" />
-            ${i.priceLarge ? `<input type="number" step="0.5" value="${i.priceLarge}" onchange="updateItemPriceLarge(${i.id}, this.value)" class="w-20 bg-[var(--bg-cream)] border rounded-lg px-2 py-1 font-bold text-center" title="سعر الكبير" />` : ''}
-            <button onclick="deleteItem(${i.id})" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+          <div>
+            <input type="number" value="${item.price}" onchange="updateItemPrice(${item.id}, this.value)" style="width:90px; padding:6px; border:1px solid var(--border); border-radius:8px;" /> ج.م
+          </div>
+          <div>
+            <label class="upload-plus-btn" style="padding:6px 10px; font-size:12px;" for="editImg_${item.id}">
+              <span class="plus-icon">+</span>
+              <span>تغيير الصورة</span>
+            </label>
+            <input type="file" id="editImg_${item.id}" accept="image/*" style="display:none;" onchange="replaceItemImage(${item.id}, event)" />
+          </div>
+          <div class="admin-item-actions">
+            <button class="btn btn-danger btn-sm" onclick="deleteItem(${item.id})">حذف</button>
           </div>
         </div>
       `).join('');
-    }
-
-    function triggerItemImgUpload(id) {
-      const input = document.getElementById(`itemImgFile-${id}`);
-      if (input) input.click();
-    }
-
-    function updateItemImg(id, val) {
-      const item = appData.items.find(i => i.id === id);
-      if (!item) return;
-      item.img = val.trim();
-      saveData();
-      renderAdminItems();
-      showToast('تم تحديث صورة الصنف');
-    }
-
-    function uploadItemImg(id, event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const item = appData.items.find(i => i.id === id);
-        if (!item) return;
-        item.img = e.target.result;
-        saveData();
-        renderAdminItems();
-        showToast('تم رفع صورة الصنف');
-      };
-      reader.readAsDataURL(file);
     }
 
     function updateItemPrice(id, val) {
-      const item = appData.items.find(i => i.id === id);
-      if (item && !isNaN(parseFloat(val))) { item.price = parseFloat(val); saveData(); showToast('تم تحديث السعر'); }
+      const item = state.items.find(i => i.id === id);
+      if (item) {
+        item.price = Number(val) || 0;
+        saveState();
+        renderMenu();
+      }
     }
 
-    function updateItemPriceLarge(id, val) {
-      const item = appData.items.find(i => i.id === id);
-      if (item && !isNaN(parseFloat(val))) { item.priceLarge = parseFloat(val); saveData(); showToast('تم تحديث سعر الكبير'); }
+    async function replaceItemImage(id, e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImage(file);
+      const item = state.items.find(i => i.id === id);
+      if (item) {
+        item.image = dataUrl;
+        saveState();
+        renderMenu();
+        renderAdminItems();
+      }
     }
 
     function deleteItem(id) {
-      appData.items = appData.items.filter(i => i.id !== id);
-      saveData();
+      if (!confirm('متأكد من حذف هذا الصنف؟')) return;
+      state.items = state.items.filter(i => i.id !== id);
+      saveState();
+      renderCategories();
+      renderMenu();
       renderAdminItems();
-      showToast('تم حذف الصنف');
     }
 
-    function addCustomButton() {
-      const label = document.getElementById('btnLabel').value.trim();
-      const url = document.getElementById('btnUrl').value.trim() || '#menu';
-      const location = document.getElementById('btnLocation').value;
-      const color = document.getElementById('btnColor').value;
-      if (!label) return showToast('أدخل نص الزر');
-      appData.customButtons.push({ id: Date.now(), label, url, location, color });
-      document.getElementById('btnLabel').value = '';
-      document.getElementById('btnUrl').value = '';
-      saveData();
-      renderAdminButtons();
-      showToast('تم إضافة الزر المخصص');
+    function fillThemeForm() {
+      document.getElementById('cfgName').value = state.config.name || '';
+      document.getElementById('cfgBadge').value = state.config.badge || '';
+      document.getElementById('cfgHeroTitle').value = state.config.heroTitle || '';
+      document.getElementById('cfgPrimary').value = state.config.primary || '#8b1e2d';
+      document.getElementById('heroPreview').src = state.config.heroImage || FALLBACK_IMG;
     }
 
-    function renderAdminButtons() {
-      const box = document.getElementById('adminButtonsList');
-      box.innerHTML = (appData.customButtons || []).map(b => `
-        <div class="bg-white p-3 rounded-xl border border-secondary/20 flex items-center justify-between text-xs font-bold">
-          <div class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full" style="background:${b.color}"></span>
-            <span>${escapeAttr(b.label)}</span>
-            <span class="opacity-60">(${b.location === 'nav' ? 'Navbar' : 'Hero'})</span>
-          </div>
-          <button onclick="deleteCustomButton(${b.id})" class="text-red-500 p-1"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join('');
+    async function handleHeroImage(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImage(file, 1400, 0.8);
+      state.config.heroImage = dataUrl;
+      document.getElementById('heroPreview').src = dataUrl;
+      saveState();
+      applyConfig();
     }
 
-    function deleteCustomButton(id) {
-      appData.customButtons = appData.customButtons.filter(b => b.id !== id);
-      saveData();
-      renderAdminButtons();
+    function saveThemeConfig() {
+      state.config.name = document.getElementById('cfgName').value.trim() || DEFAULT_DATA.config.name;
+      state.config.badge = document.getElementById('cfgBadge').value.trim();
+      state.config.heroTitle = document.getElementById('cfgHeroTitle').value.trim();
+      state.config.primary = document.getElementById('cfgPrimary').value;
+      saveState();
+      applyConfig();
+      alert('تم حفظ الإعدادات بنجاح');
     }
 
-    function addBranch() {
-      const name = document.getElementById('brName').value.trim();
-      const phones = document.getElementById('brPhone').value.trim();
-      const address = document.getElementById('brAddress').value.trim();
-      const whatsapp = document.getElementById('brWhatsapp').value.trim();
-      if (!name) return showToast('أدخل اسم الفرع');
-      appData.branches.push({ id: 'b_' + Date.now(), name, phones, address, whatsapp });
-      document.getElementById('brName').value = '';
-      document.getElementById('brPhone').value = '';
-      document.getElementById('brAddress').value = '';
-      document.getElementById('brWhatsapp').value = '';
-      saveData();
-      renderAdminBranches();
-      showToast('تم إضافة الفرع');
-    }
-
-    function renderAdminBranches() {
-      const box = document.getElementById('adminBranchesList');
-      box.innerHTML = appData.branches.map(b => `
-        <div class="bg-white p-3 rounded-xl border border-secondary/20 flex items-center justify-between text-xs">
-          <div>
-            <div class="font-black">${escapeAttr(b.name)}</div>
-            <div class="opacity-70">${escapeAttr(b.address)} | ${escapeAttr(b.phones)}</div>
-          </div>
-          <button onclick="deleteBranch('${b.id}')" class="text-red-500 p-1.5"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join('');
-    }
-
-    function deleteBranch(id) {
-      appData.branches = appData.branches.filter(b => b.id !== id);
-      saveData();
-      renderAdminBranches();
-      showToast('تم حذف الفرع');
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'tiba-bakery-backup.json';
+      a.download = 'tiba-menu-backup.json';
       a.click();
-      showToast('تم تنزيل النسخة الاحتياطية');
     }
 
-    function importBackup(event) {
-      const file = event.target.files[0];
+    function importJSON(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = () => {
         try {
-          appData = JSON.parse(e.target.result);
-          saveData();
-          populateAdminFields();
-          showToast('تم استيراد البيانات بنجاح');
-        } catch (err) {
-          showToast('ملف JSON غير صالح');
+          const parsed = JSON.parse(reader.result);
+          if (parsed.config && Array.isArray(parsed.items)) {
+            state = parsed;
+            saveState();
+            applyConfig();
+            renderCategories();
+            renderMenu();
+            renderAdminItems();
+            fillThemeForm();
+            alert('تم استيراد النسخة الاحتياطية بنجاح');
+          } else {
+            alert('ملف JSON غير صالح');
+          }
+        } catch {
+          alert('تعذر قراءة الملف');
         }
       };
       reader.readAsText(file);
     }
 
-    function resetToDefaults() {
-      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveData();
-      populateAdminFields();
-      showToast('تمت استعادة الإعدادات الأصلية');
+    function resetDefaultData() {
+      if (!confirm('سيتم مسح التعديلات المحلية وإعادة البيانات الافتراضية، متأكد؟')) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      applyConfig();
+      renderCategories();
+      renderMenu();
+      renderAdminItems();
+      fillThemeForm();
     }
 
-    function updateFirebaseStatus() {
-      const st = document.getElementById('fbStatus');
-      if (appData.firebase?.dbUrl) {
-        st.textContent = 'مهيأ للاتصال';
-        st.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-700';
-      } else {
-        st.textContent = 'غير متصل';
-        st.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-700';
+    // Shortcut Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdmin();
       }
-    }
+    });
 
-    function saveFirebaseConfig() {
-      appData.firebase = {
-        apiKey: document.getElementById('fbApiKey').value.trim(),
-        projectId: document.getElementById('fbProjectId').value.trim(),
-        dbUrl: document.getElementById('fbDbUrl').value.trim().replace(/\/$/, '')
-      };
-      saveData();
-      updateFirebaseStatus();
-      showToast('تم حفظ إعدادات Firebase');
-    }
-
-    async function pushToFirebase() {
-      const dbUrl = appData.firebase?.dbUrl;
-      if (!dbUrl) return showToast('أدخل Database URL أولاً');
-      try {
-        const res = await fetch(`${dbUrl}/tiba_bakery.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(appData)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast('تم رفع البيانات إلى Firebase بنجاح');
-      } catch (e) {
-        showToast('تعذر الرفع إلى Firebase — تأكد من الرابط والصلاحيات');
-      }
-    }
-
-    async function pullFromFirebase() {
-      const dbUrl = appData.firebase?.dbUrl;
-      if (!dbUrl) return showToast('أدخل Database URL أولاً');
-      try {
-        const res = await fetch(`${dbUrl}/tiba_bakery.json`);
-        const data = await res.json();
-        if (data && data.items) {
-          appData = data;
-          saveData();
-          populateAdminFields();
-          showToast('تم جلب البيانات من Firebase بنجاح');
-        } else {
-          showToast('لا توجد بيانات محفوظة على Firebase بعد');
-        }
-      } catch (e) {
-        showToast('تعذر الجلب من Firebase');
-      }
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      t.classList.remove('hidden');
-      t.classList.add('flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
-    }
-
-    document.getElementById('footerYear').textContent = new Date().getFullYear();
-    applyAllUI();
-    updateCartUI();
+    // Init
+    applyConfig();
+    renderCategories();
+    renderMenu();
   </script>
 </body>
 </html>
